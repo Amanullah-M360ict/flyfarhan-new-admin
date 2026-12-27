@@ -1,0 +1,1302 @@
+[
+  {
+    "label": "Africa/Accra",
+    "value": "+00:00",
+    "country": "Ghana"
+  },
+  {
+    "label": "Africa/Addis_Ababa",
+    "value": "+03:00",
+    "country": "Ethiopia"
+  },
+  {
+    "label": "Africa/Algiers",
+    "value": "+01:00",
+    "country": "Algeria"
+  },
+  {
+    "label": "Africa/Cairo",
+    "value": "+02:00",
+    "country": "Egypt"
+  },
+  {
+    "label": "Africa/Casablanca",
+    "value": "+01:00",
+    "country": "Morocco"
+  },
+  {
+    "label": "Africa/Johannesburg",
+    "value": "+02:00",
+    "country": "South Africa"
+  },
+  {
+    "label": "America/Anchorage",
+    "value": "-09:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Argentina/Buenos_Aires",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Bogota",
+    "value": "-05:00",
+    "country": "Colombia"
+  },
+  {
+    "label": "America/Caracas",
+    "value": "-04:00",
+    "country": "Venezuela"
+  },
+  {
+    "label": "America/Chicago",
+    "value": "-06:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Denver",
+    "value": "-07:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Los_Angeles",
+    "value": "-08:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Mexico_City",
+    "value": "-06:00",
+    "country": "Mexico"
+  },
+  {
+    "label": "America/New_York",
+    "value": "-05:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Sao_Paulo",
+    "value": "-03:00",
+    "country": "Brazil"
+  },
+  {
+    "label": "Asia/Dhaka",
+    "value": "+06:00",
+    "country": "Bangladesh"
+  },
+  {
+    "label": "Asia/Dubai",
+    "value": "+04:00",
+    "country": "United Arab Emirates"
+  },
+  {
+    "label": "Asia/Hong_Kong",
+    "value": "+08:00",
+    "country": "Hong Kong"
+  },
+  {
+    "label": "Asia/Kolkata",
+    "value": "+05:30",
+    "country": "India"
+  },
+  {
+    "label": "Asia/Kuala_Lumpur",
+    "value": "+08:00",
+    "country": "Malaysia"
+  },
+  {
+    "label": "Asia/Shanghai",
+    "value": "+08:00",
+    "country": "China"
+  },
+  {
+    "label": "Asia/Singapore",
+    "value": "+08:00",
+    "country": "Singapore"
+  },
+  {
+    "label": "Asia/Tokyo",
+    "value": "+09:00",
+    "country": "Japan"
+  },
+  {
+    "label": "Australia/Sydney",
+    "value": "+11:00",
+    "country": "Australia"
+  },
+  {
+    "label": "Europe/Berlin",
+    "value": "+01:00",
+    "country": "Germany"
+  },
+  {
+    "label": "Europe/London",
+    "value": "+00:00",
+    "country": "United Kingdom"
+  },
+  {
+    "label": "Europe/Moscow",
+    "value": "+03:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Pacific/Auckland",
+    "value": "+13:00",
+    "country": "New Zealand"
+  },
+  {
+    "label": "Pacific/Honolulu",
+    "value": "-10:00",
+    "country": "United States"
+  },
+  {
+    "label": "Africa/Algiers",
+    "value": "+01:00",
+    "country": "Algeria"
+  },
+  {
+    "label": "Africa/Asmara",
+    "value": "+03:00",
+    "country": "Eritrea"
+  },
+  {
+    "label": "Africa/Bamako",
+    "value": "+00:00",
+    "country": "Mali"
+  },
+  {
+    "label": "Africa/Bangui",
+    "value": "+01:00",
+    "country": "Central African Republic"
+  },
+  {
+    "label": "Africa/Banjul",
+    "value": "+00:00",
+    "country": "Gambia"
+  },
+  {
+    "label": "Africa/Brazzaville",
+    "value": "+01:00",
+    "country": "Congo-Brazzaville"
+  },
+  {
+    "label": "Africa/Bujumbura",
+    "value": "+02:00",
+    "country": "Burundi"
+  },
+  {
+    "label": "Africa/Cairo",
+    "value": "+02:00",
+    "country": "Egypt"
+  },
+  {
+    "label": "Africa/Casablanca",
+    "value": "+01:00",
+    "country": "Morocco"
+  },
+  {
+    "label": "Africa/Ceuta",
+    "value": "+01:00 ",
+    "country": "Spain"
+  },
+  {
+    "label": "Africa/Conakry",
+    "value": "+00:00",
+    "country": "Guinea"
+  },
+  {
+    "label": "Africa/Dakar",
+    "value": "+00:00",
+    "country": "Senegal"
+  },
+  {
+    "label": "Africa/Djibouti",
+    "value": "+03:00",
+    "country": "Djibouti"
+  },
+  {
+    "label": "Africa/Douala",
+    "value": "+01:00",
+    "country": "Cameroon"
+  },
+  {
+    "label": "Africa/El_Aaiun",
+    "value": "+00:00",
+    "country": "Western Sahara"
+  },
+  {
+    "label": "Africa/Freetown",
+    "value": "+00:00",
+    "country": "Sierra Leone"
+  },
+  {
+    "label": "Africa/Gaborone",
+    "value": "+02:00",
+    "country": "Botswana"
+  },
+  {
+    "label": "Africa/Harare",
+    "value": "+02:00",
+    "country": "Zimbabwe"
+  },
+  {
+    "label": "Africa/Johannesburg",
+    "value": "+02:00",
+    "country": "South Africa"
+  },
+  {
+    "label": "Africa/Kampala",
+    "value": "+03:00",
+    "country": "Uganda"
+  },
+  {
+    "label": "Africa/Khartoum",
+    "value": "+02:00",
+    "country": "Sudan"
+  },
+  {
+    "label": "Africa/Kigali",
+    "value": "+02:00",
+    "country": "Rwanda"
+  },
+  {
+    "label": "Africa/Lagos",
+    "value": "+01:00",
+    "country": "Nigeria"
+  },
+  {
+    "label": "Africa/Luanda",
+    "value": "+01:00",
+    "country": "Angola"
+  },
+  {
+    "label": "Africa/Malabo",
+    "value": "+01:00",
+    "country": "Equatorial Guinea"
+  },
+  {
+    "label": "Africa/Nairobi",
+    "value": "+03:00",
+    "country": "Kenya"
+  },
+  {
+    "label": "Africa/Niamey",
+    "value": "+01:00",
+    "country": "Niger"
+  },
+  {
+    "label": "Africa/Nouakchott",
+    "value": "+00:00",
+    "country": "Mauritania"
+  },
+  {
+    "label": "Africa/Ouagadougou",
+    "value": "+00:00",
+    "country": "Burkina Faso"
+  },
+  {
+    "label": "Africa/Porto-Novo",
+    "value": "+01:00",
+    "country": "Benin"
+  },
+  {
+    "label": "Africa/Sao_Tome",
+    "value": "+00:00",
+    "country": "Sao Tome and Principe"
+  },
+  {
+    "label": "Africa/Tunis",
+    "value": "+01:00",
+    "country": "Tunisia"
+  },
+  {
+    "label": "Africa/Windhoek",
+    "value": "+02:00",
+    "country": "Namibia"
+  },
+  {
+    "label": "America/Adak",
+    "value": "-10:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Anchorage",
+    "value": "-09:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Argentina/Buenos_Aires",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/Catamarca",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/Cordoba",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/Jujuy",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/La_Rioja",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/Mendoza",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/Rio_Gallegos",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/Salta",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/San_Juan",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/San_Luis",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Argentina/Ushuaia",
+    "value": "-03:00",
+    "country": "Argentina"
+  },
+  {
+    "label": "America/Asuncion",
+    "value": "-04:00",
+    "country": "Paraguay"
+  },
+  {
+    "label": "America/Atikokan",
+    "value": "-05:00",
+    "country": "Canada"
+  },
+  {
+    "label": "America/Bahia",
+    "value": "-03:00",
+    "country": "Brazil"
+  },
+  {
+    "label": "America/Bahia_Banderas",
+    "value": "-06:00",
+    "country": "Mexico"
+  },
+  {
+    "label": "America/Bogota",
+    "value": "-05:00",
+    "country": "Colombia"
+  },
+  {
+    "label": "America/Boise",
+    "value": "-07:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Cambridge_Bay",
+    "value": "-07:00",
+    "country": "Canada"
+  },
+  {
+    "label": "America/Caracas",
+    "value": "-04:00",
+    "country": "Venezuela"
+  },
+  {
+    "label": "America/Chicago",
+    "value": "-06:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Chihuahua",
+    "value": "-07:00",
+    "country": "Mexico"
+  },
+  {
+    "label": "America/Coral_Harbour",
+    "value": "-05:00",
+    "country": "Canada"
+  },
+  {
+    "label": "America/Denver",
+    "value": "-07:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Detroit",
+    "value": "-05:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Edmonton",
+    "value": "-07:00",
+    "country": "Canada"
+  },
+  {
+    "label": "America/Guatemala",
+    "value": "-06:00",
+    "country": "Guatemala"
+  },
+  {
+    "label": "America/Halifax",
+    "value": "-04:00",
+    "country": "Canada"
+  },
+  {
+    "label": "America/Havana",
+    "value": "-05:00",
+    "country": "Cuba"
+  },
+  {
+    "label": "America/Indianapolis",
+    "value": "-05:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Juneau",
+    "value": "-08:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Kentucky/Louisville",
+    "value": "-05:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Kentucky/Monticello",
+    "value": "-05:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Los_Angeles",
+    "value": "-08:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Maceio",
+    "value": "-03:00",
+    "country": "Brazil"
+  },
+  {
+    "label": "America/Mexico_City",
+    "value": "-06:00",
+    "country": "Mexico"
+  },
+  {
+    "label": "America/New_York",
+    "value": "-05:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Noronha",
+    "value": "-02:00",
+    "country": "Brazil"
+  },
+  {
+    "label": "America/Phoenix",
+    "value": "-07:00",
+    "country": "United States"
+  },
+  {
+    "label": "America/Porto_Velho",
+    "value": "-04:00",
+    "country": "Brazil"
+  },
+  {
+    "label": "America/Regina",
+    "value": "-06:00",
+    "country": "Canada"
+  },
+  {
+    "label": "America/Rio_Branco",
+    "value": "-05:00",
+    "country": "Brazil"
+  },
+  {
+    "label": "America/Sao_Paulo",
+    "value": "-03:00",
+    "country": "Brazil"
+  },
+  {
+    "label": "America/Santiago",
+    "value": "-03:00",
+    "country": "Chile"
+  },
+  {
+    "label": "America/Santo_Domingo",
+    "value": "-04:00",
+    "country": "Dominican Republic"
+  },
+  {
+    "label": "America/Toronto",
+    "value": "-05:00",
+    "country": "Canada"
+  },
+  {
+    "label": "America/Vancouver",
+    "value": "-08:00",
+    "country": "Canada"
+  },
+  {
+    "label": "America/Winnipeg",
+    "value": "-06:00",
+    "country": "Canada"
+  },
+  {
+    "label": "Antarctica/Palmer",
+    "value": "-03:00",
+    "country": "Antarctica"
+  },
+  {
+    "label": "Antarctica/Rothera",
+    "value": "-03:00",
+    "country": "Antarctica"
+  },
+  {
+    "label": "Antarctica/Syowa",
+    "value": "+03:00",
+    "country": "Antarctica"
+  },
+  {
+    "label": "Antarctica/Troll",
+    "value": "+02:00",
+    "country": "Antarctica"
+  },
+  {
+    "label": "Antarctica/Casey",
+    "value": "+08:00",
+    "country": "Antarctica"
+  },
+  {
+    "label": "Asia/Aden",
+    "value": "+03:00",
+    "country": "Yemen"
+  },
+  {
+    "label": "Asia/Almaty",
+    "value": "+06:00",
+    "country": "Kazakhstan"
+  },
+  {
+    "label": "Asia/Amman",
+    "value": "+02:00",
+    "country": "Jordan"
+  },
+  {
+    "label": "Asia/Anadyr",
+    "value": "+12:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Aqtau",
+    "value": "+05:00",
+    "country": "Kazakhstan"
+  },
+  {
+    "label": "Asia/Aqtobe",
+    "value": "+05:00",
+    "country": "Kazakhstan"
+  },
+  {
+    "label": "Asia/Ashgabat",
+    "value": "+05:00",
+    "country": "Turkmenistan"
+  },
+  {
+    "label": "Asia/Ashgabat",
+    "value": "+05:00",
+    "country": "Turkmenistan"
+  },
+  {
+    "label": "Asia/Baghdad",
+    "value": "+03:00",
+    "country": "Iraq"
+  },
+  {
+    "label": "Asia/Baku",
+    "value": "+04:00",
+    "country": "Azerbaijan"
+  },
+  {
+    "label": "Asia/Bangkok",
+    "value": "+07:00",
+    "country": "Thailand"
+  },
+  {
+    "label": "Asia/Barnaul",
+    "value": "+07:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Beirut",
+    "value": "+02:00",
+    "country": "Lebanon"
+  },
+  {
+    "label": "Asia/Bishkek",
+    "value": "+06:00",
+    "country": "Kyrgyzstan"
+  },
+  {
+    "label": "Asia/Brunei",
+    "value": "+08:00",
+    "country": "Brunei"
+  },
+  {
+    "label": "Asia/Chita",
+    "value": "+09:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Choibalsan",
+    "value": "+08:00",
+    "country": "Mongolia"
+  },
+  {
+    "label": "Asia/Colombo",
+    "value": "+05:30",
+    "country": "Sri Lanka"
+  },
+  {
+    "label": "Asia/Damascus",
+    "value": "+02:00",
+    "country": "Syria"
+  },
+  {
+    "label": "Asia/Dili",
+    "value": "+09:00",
+    "country": "Timor-Leste"
+  },
+  {
+    "label": "Asia/Dushanbe",
+    "value": "+05:00",
+    "country": "Tajikistan"
+  },
+  {
+    "label": "Asia/Famagusta",
+    "value": "+02:00",
+    "country": "Cyprus"
+  },
+  {
+    "label": "Asia/Gaza",
+    "value": "+02:00",
+    "country": "Palestine"
+  },
+  {
+    "label": "Asia/Harbin",
+    "value": "+08:00",
+    "country": "China"
+  },
+  {
+    "label": "Asia/Hebron",
+    "value": "+02:00",
+    "country": "Palestine"
+  },
+  {
+    "label": "Asia/Hong_Kong",
+    "value": "+08:00",
+    "country": "Hong Kong"
+  },
+  {
+    "label": "Asia/Hovd",
+    "value": "+07:00",
+    "country": "Mongolia"
+  },
+  {
+    "label": "Asia/Irkutsk",
+    "value": "+08:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Jakarta",
+    "value": "+07:00",
+    "country": "Indonesia"
+  },
+  {
+    "label": "Asia/Jayapura",
+    "value": "+09:00",
+    "country": "Indonesia"
+  },
+  {
+    "label": "Asia/Jerusalem",
+    "value": "+02:00",
+    "country": "Israel"
+  },
+  {
+    "label": "Asia/Kabul",
+    "value": "+04:30",
+    "country": "Afghanistan"
+  },
+  {
+    "label": "Asia/Kamchatka",
+    "value": "+12:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Karachi",
+    "value": "+05:00",
+    "country": "Pakistan"
+  },
+  {
+    "label": "Asia/Kathmandu",
+    "value": "+05:45",
+    "country": "Nepal"
+  },
+  {
+    "label": "Asia/Kolkata",
+    "value": "+05:30",
+    "country": "India"
+  },
+  {
+    "label": "Asia/Krasnoyarsk",
+    "value": "+07:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Kuala_Lumpur",
+    "value": "+08:00",
+    "country": "Malaysia"
+  },
+  {
+    "label": "Asia/Kuching",
+    "value": "+08:00",
+    "country": "Malaysia"
+  },
+  {
+    "label": "Asia/Magadan",
+    "value": "+10:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Makassar",
+    "value": "+08:00",
+    "country": "Indonesia"
+  },
+  {
+    "label": "Asia/Manila",
+    "value": "+08:00",
+    "country": "Philippines"
+  },
+  {
+    "label": "Asia/Muscat",
+    "value": "+04:00",
+    "country": "Oman"
+  },
+  {
+    "label": "Asia/Nicosia",
+    "value": "+02:00",
+    "country": "Cyprus"
+  },
+  {
+    "label": "Asia/Novosibirsk",
+    "value": "+07:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Omsk",
+    "value": "+06:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Oral",
+    "value": "+05:00",
+    "country": "Kazakhstan"
+  },
+  {
+    "label": "Asia/Phnom_Penh",
+    "value": "+07:00",
+    "country": "Cambodia"
+  },
+  {
+    "label": "Asia/Pontianak",
+    "value": "+07:00",
+    "country": "Indonesia"
+  },
+  {
+    "label": "Asia/Qatar",
+    "value": "+03:00",
+    "country": "Qatar"
+  },
+  {
+    "label": "Asia/Qyzylorda",
+    "value": "+06:00",
+    "country": "Kazakhstan"
+  },
+  {
+    "label": "Asia/Riyadh",
+    "value": "+03:00",
+    "country": "Saudi Arabia"
+  },
+  {
+    "label": "Asia/Sakhalin",
+    "value": "+11:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Samarkand",
+    "value": "+05:00",
+    "country": "Uzbekistan"
+  },
+  {
+    "label": "Asia/Seoul",
+    "value": "+09:00",
+    "country": "South Korea"
+  },
+  {
+    "label": "Asia/Shanghai",
+    "value": "+08:00",
+    "country": "China"
+  },
+  {
+    "label": "Asia/Singapore",
+    "value": "+08:00",
+    "country": "Singapore"
+  },
+  {
+    "label": "Asia/Taipei",
+    "value": "+08:00",
+    "country": "Taiwan"
+  },
+  {
+    "label": "Asia/Tashkent",
+    "value": "+05:00",
+    "country": "Uzbekistan"
+  },
+  {
+    "label": "Asia/Tbilisi",
+    "value": "+04:00",
+    "country": "Georgia"
+  },
+  {
+    "label": "Asia/Tehran",
+    "value": "+03:30",
+    "country": "Iran"
+  },
+  {
+    "label": "Asia/Thimphu",
+    "value": "+06:00",
+    "country": "Bhutan"
+  },
+  {
+    "label": "Asia/Tokyo",
+    "value": "+09:00",
+    "country": "Japan"
+  },
+  {
+    "label": "Asia/Ulaanbaatar",
+    "value": "+08:00",
+    "country": "Mongolia"
+  },
+  {
+    "label": "Asia/Urumqi",
+    "value": "+06:00",
+    "country": "China"
+  },
+  {
+    "label": "Asia/Vientiane",
+    "value": "+07:00",
+    "country": "Laos"
+  },
+  {
+    "label": "Asia/Vladivostok",
+    "value": "+10:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Yakutsk",
+    "value": "+09:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Asia/Yerevan",
+    "value": "+04:00",
+    "country": "Armenia"
+  },
+  {
+    "label": "Atlantic/Azores",
+    "value": "-01:00",
+    "country": "Portugal"
+  },
+  {
+    "label": "Atlantic/Bermuda",
+    "value": "-04:00",
+    "country": "Bermuda"
+  },
+  {
+    "label": "Atlantic/Canary",
+    "value": "+00:00",
+    "country": "Spain"
+  },
+  {
+    "label": "Atlantic/Cape_Verde",
+    "value": "-01:00",
+    "country": "Cape Verde"
+  },
+  {
+    "label": "Atlantic/Faeroe",
+    "value": "+00:00",
+    "country": "Faroe Islands"
+  },
+  {
+    "label": "Atlantic/Reykjavik",
+    "value": "+00:00",
+    "country": "Iceland"
+  },
+  {
+    "label": "Atlantic/South_Georgia",
+    "value": "-02:00",
+    "country": "South Georgia and the South Sandwich Islands"
+  },
+  {
+    "label": "Australia/Adelaide",
+    "value": "+09:30",
+    "country": "Australia"
+  },
+  {
+    "label": "Australia/Brisbane",
+    "value": "+10:00",
+    "country": "Australia"
+  },
+  {
+    "label": "Australia/Darwin",
+    "value": "+09:30",
+    "country": "Australia"
+  },
+  {
+    "label": "Australia/Hobart",
+    "value": "+11:00",
+    "country": "Australia"
+  },
+  {
+    "label": "Australia/Lord_Howe",
+    "value": "+10:30",
+    "country": "Australia"
+  },
+  {
+    "label": "Australia/Melbourne",
+    "value": "+11:00",
+    "country": "Australia"
+  },
+  {
+    "label": "Australia/Perth",
+    "value": "+08:00",
+    "country": "Australia"
+  },
+  {
+    "label": "Australia/Sydney",
+    "value": "+11:00",
+    "country": "Australia"
+  },
+  {
+    "label": "Europe/Andorra",
+    "value": "+01:00",
+    "country": "Andorra"
+  },
+  {
+    "label": "Europe/Athens",
+    "value": "+02:00",
+    "country": "Greece"
+  },
+  {
+    "label": "Europe/Belgrade",
+    "value": "+01:00",
+    "country": "Serbia"
+  },
+  {
+    "label": "Europe/Berlin",
+    "value": "+01:00",
+    "country": "Germany"
+  },
+  {
+    "label": "Europe/Bratislava",
+    "value": "+01:00",
+    "country": "Slovakia"
+  },
+  {
+    "label": "Europe/Brussels",
+    "value": "+01:00",
+    "country": "Belgium"
+  },
+  {
+    "label": "Europe/Bucharest",
+    "value": "+02:00",
+    "country": "Romania"
+  },
+  {
+    "label": "Europe/Budapest",
+    "value": "+01:00",
+    "country": "Hungary"
+  },
+  {
+    "label": "Europe/Copenhagen",
+    "value": "+01:00",
+    "country": "Denmark"
+  },
+  {
+    "label": "Europe/Dublin",
+    "value": "+00:00",
+    "country": "Ireland"
+  },
+  {
+    "label": "Europe/Gibraltar",
+    "value": "+01:00",
+    "country": "Gibraltar"
+  },
+  {
+    "label": "Europe/Helsinki",
+    "value": "+02:00",
+    "country": "Finland"
+  },
+  {
+    "label": "Europe/Istanbul",
+    "value": "+03:00",
+    "country": "Turkey"
+  },
+  {
+    "label": "Europe/Kaliningrad",
+    "value": "+02:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Europe/Kiev",
+    "value": "+02:00",
+    "country": "Ukraine"
+  },
+  {
+    "label": "Europe/Lisbon",
+    "value": "+00:00",
+    "country": "Portugal"
+  },
+  {
+    "label": "Europe/Ljubljana",
+    "value": "+01:00",
+    "country": "Slovenia"
+  },
+  {
+    "label": "Europe/London",
+    "value": "+00:00",
+    "country": "United Kingdom"
+  },
+  {
+    "label": "Europe/Madrid",
+    "value": "+01:00",
+    "country": "Spain"
+  },
+  {
+    "label": "Europe/Malta",
+    "value": "+01:00",
+    "country": "Malta"
+  },
+  {
+    "label": "Europe/Minsk",
+    "value": "+03:00",
+    "country": "Belarus"
+  },
+  {
+    "label": "Europe/Monaco",
+    "value": "+01:00",
+    "country": "Monaco"
+  },
+  {
+    "label": "Europe/Moscow",
+    "value": "+03:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Europe/Oslo",
+    "value": "+01:00",
+    "country": "Norway"
+  },
+  {
+    "label": "Europe/Paris",
+    "value": "+01:00",
+    "country": "France"
+  },
+  {
+    "label": "Europe/Prague",
+    "value": "+01:00",
+    "country": "Czech Republic"
+  },
+  {
+    "label": "Europe/Riga",
+    "value": "+02:00",
+    "country": "Latvia"
+  },
+  {
+    "label": "Europe/Rome",
+    "value": "+01:00",
+    "country": "Italy"
+  },
+  {
+    "label": "Europe/Samara",
+    "value": "+04:00",
+    "country": "Russia"
+  },
+  {
+    "label": "Europe/Sofia",
+    "value": "+02:00",
+    "country": "Bulgaria"
+  },
+  {
+    "label": "Europe/Stockholm",
+    "value": "+01:00",
+    "country": "Sweden"
+  },
+  {
+    "label": "Europe/Tallinn",
+    "value": "+02:00",
+    "country": "Estonia"
+  },
+  {
+    "label": "Europe/Tirane",
+    "value": "+01:00",
+    "country": "Albania"
+  },
+  {
+    "label": "Europe/Vaduz",
+    "value": "+01:00",
+    "country": "Liechtenstein"
+  },
+  {
+    "label": "Europe/Vatican",
+    "value": "+01:00",
+    "country": "Vatican City"
+  },
+  {
+    "label": "Europe/Vienna",
+    "value": "+01:00",
+    "country": "Austria"
+  },
+  {
+    "label": "Europe/Warsaw",
+    "value": "+01:00",
+    "country": "Poland"
+  },
+  {
+    "label": "Europe/Zagreb",
+    "value": "+01:00",
+    "country": "Croatia"
+  },
+  {
+    "label": "Pacific/Apia",
+    "value": "+13:00",
+    "country": "Samoa"
+  },
+  {
+    "label": "Pacific/Auckland",
+    "value": "+13:00",
+    "country": "New Zealand"
+  },
+  {
+    "label": "Pacific/Chatham",
+    "value": "+13:45",
+    "country": "New Zealand"
+  },
+  {
+    "label": "Pacific/Fiji",
+    "value": "+12:00",
+    "country": "Fiji"
+  },
+  {
+    "label": "Pacific/Funafuti",
+    "value": "+12:00",
+    "country": "Tuvalu"
+  },
+  {
+    "label": "Pacific/Guadalcanal",
+    "value": "+11:00",
+    "country": "Solomon Islands"
+  },
+  {
+    "label": "Pacific/Guam",
+    "value": "+10:00",
+    "country": "Guam"
+  },
+  {
+    "label": "Pacific/Kiritimati",
+    "value": "+14:00",
+    "country": "Kiribati"
+  },
+  {
+    "label": "Pacific/Majuro",
+    "value": "+12:00",
+    "country": "Marshall Islands"
+  },
+  {
+    "label": "Pacific/Midway",
+    "value": "-11:00",
+    "country": "United States"
+  },
+  {
+    "label": "Pacific/Nauru",
+    "value": "+12:00",
+    "country": "Nauru"
+  },
+  {
+    "label": "Pacific/Niue",
+    "value": "-11:00",
+    "country": "Niue"
+  },
+  {
+    "label": "Pacific/Norfolk",
+    "value": "+11:00",
+    "country": "Norfolk Island"
+  },
+  {
+    "label": "Pacific/Pago_Pago",
+    "value": "-11:00",
+    "country": "American Samoa"
+  },
+  {
+    "label": "Pacific/Palau",
+    "value": "+09:00",
+    "country": "Palau"
+  },
+  {
+    "label": "Pacific/Pitcairn",
+    "value": "-08:00",
+    "country": "Pitcairn Islands"
+  },
+  {
+    "label": "Pacific/Saipan",
+    "value": "+10:00",
+    "country": "Northern Mariana Islands"
+  },
+  {
+    "label": "Pacific/Tahiti",
+    "value": "-10:00",
+    "country": "French Polynesia"
+  },
+  {
+    "label": "Pacific/Tarawa",
+    "value": "+12:00",
+    "country": "Kiribati"
+  },
+  {
+    "label": "Pacific/Wallis",
+    "value": "+12:00",
+    "country": "Wallis and Futuna"
+  },
+  {
+    "label": "UTC",
+    "value": "+00:00",
+    "country": "Coordinated Universal Time"
+  }
+]
