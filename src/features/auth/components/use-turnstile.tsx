@@ -41,16 +41,20 @@ function loadTurnstile() {
     const timeout = window.setTimeout(fail, 10000);
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     script.async = true;
-    script.onerror = fail;
-    script.onload = () => {
-      const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
-      if (!api) {
-        fail();
-        return;
-      }
-      window.clearTimeout(timeout);
-      resolve(api);
-    };
+    script.addEventListener('error', fail, { once: true });
+    script.addEventListener(
+      'load',
+      () => {
+        const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
+        if (!api) {
+          fail();
+          return;
+        }
+        window.clearTimeout(timeout);
+        resolve(api);
+      },
+      { once: true }
+    );
     document.head.append(script);
   }).catch((error) => {
     scriptLoad = undefined;
@@ -134,6 +138,7 @@ export function useTurnstile(step: string) {
       currentWidget.current = null;
       if (widget) widget.api.remove(widget.id);
     };
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Retry intentionally recreates the failed widget even when the login step is unchanged.
   }, [step, attempt]);
 
   const canSubmit = !invalidConfig && (!enabled || verifiedStep === step);

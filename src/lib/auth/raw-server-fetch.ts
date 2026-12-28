@@ -3,4 +3,4 @@
 const runtime = globalThis as typeof globalThis & {
   __farhanRawFetch?: typeof fetch;
 };
-export const rawServerFetch = (runtime.__farhanRawFetch ||= globalThis.fetch.bind(globalThis));
+export const rawServerFetch = (runtime['__farhanRawFetch'] ||= globalThis.fetch.bind(globalThis));

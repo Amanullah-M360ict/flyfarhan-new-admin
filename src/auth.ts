@@ -41,7 +41,7 @@ type RefreshEntry = { promise: Promise<JWT | null>; until: number };
 const runtime = globalThis as typeof globalThis & {
   __farhanAdminRefreshes?: Map<string, RefreshEntry>;
 };
-const refreshCache = (runtime.__farhanAdminRefreshes ||= new Map<string, RefreshEntry>());
+const refreshCache = (runtime['__farhanAdminRefreshes'] ||= new Map<string, RefreshEntry>());
 export function refreshAccessToken(token: JWT): Promise<JWT | null> {
   const key = createHash('sha256')
     .update(base)

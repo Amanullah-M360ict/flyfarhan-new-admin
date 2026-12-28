@@ -136,7 +136,7 @@ function PrintDocuments({
               borderRadius: 8,
               marginBottom: 16,
               overflow: 'hidden',
-              pageBreakAfter: 'always'
+              breakAfter: 'page'
             }}
           >
             <div style={{ background: '#f9fafb', borderBottom: '1px solid #e5e7eb', padding: 12 }}>

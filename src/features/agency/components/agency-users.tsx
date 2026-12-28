@@ -1,20 +1,92 @@
 'use client';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { ApiDataTable, type ApiDataColumn } from '@/components/data-table/api-data-table';
 import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell
-} from '@/components/ui/table';
+  DataTableFilters,
+  DataTableSearchFilter,
+  DataTableSelectFilter
+} from '@/components/data-table/api-table-filters';
 import { hostedImage } from '@/features/flight-booking/utils';
 import type { TAgencyUser } from '../api/types';
 import { AgencyForm } from './agency-form';
 import { AgencyToggle, AgencyConfirm, AgencyDocument } from './agency-actions';
+const agencyUserColumns = (canWrite: boolean): ApiDataColumn<TAgencyUser>[] => [
+  { id: '0', header: 'ID', cell: (u) => <>{u.id}</> },
+  {
+    id: '1',
+    header: 'User',
+    cell: (u) => (
+      <>
+        <div className='flex items-center gap-2'>
+          <Avatar className='size-7'>
+            <AvatarImage src={hostedImage(u.photo)} />
+            <AvatarFallback>{u.name?.slice(0, 2)}</AvatarFallback>
+          </Avatar>
+          {u.name}
+        </div>
+      </>
+    )
+  },
+  {
+    id: '2',
+    header: 'Contact',
+    cell: (u) => (
+      <>
+        <a href={'mailto:' + u.email} className='block hover:underline'>
+          {u.email}
+        </a>
+        <a href={'tel:' + u.mobile_number} className='text-xs text-muted-foreground'>
+          {u.mobile_number}
+        </a>
+      </>
+    )
+  },
+  {
+    id: '3',
+    header: 'Status',
+    cell: (u) => (
+      <>
+        <AgencyToggle id={u.id} value={!!u.status} kind='user' disabled={!canWrite} />
+      </>
+    )
+  },
+  {
+    id: '4',
+    header: 'Last login',
+    cell: (u) => <>{u.login_history?.[0]?.login_time?.replace('T', ' ').slice(0, 16) || '-'}</>
+  },
+  {
+    id: '5',
+    header: 'NID',
+    cell: (u) => (
+      <>
+        <AgencyDocument path={u.nid} label='NID' />
+      </>
+    )
+  },
+  {
+    id: '6',
+    header: 'Actions',
+    cell: (u) => (
+      <>
+        {canWrite && (
+          <AgencyConfirm
+            label='Reset password'
+            title='Reset agency user password'
+            description={
+              'This signs the user out of all sessions and sends a new password to ' + u.email + '.'
+            }
+            path={'/user/' + u.id + '/reset-password'}
+          />
+        )}
+      </>
+    )
+  }
+];
+
 export function AgencyUsers({
   agencyId,
   users,
@@ -39,6 +111,7 @@ export function AgencyUsers({
   );
   const currentPage = Math.min(page, Math.max(1, Math.ceil(filtered.length / limit)));
   const rows = filtered.slice((currentPage - 1) * limit, currentPage * limit);
+  const columns = agencyUserColumns(canWrite);
   return (
     <section className='space-y-3 rounded-xl border bg-card p-3'>
       <div className='flex flex-wrap items-center justify-between gap-2'>
@@ -51,116 +124,51 @@ export function AgencyUsers({
           </Button>
         )}
       </div>
-      <div className='flex flex-wrap gap-2'>
-        <Input
-          aria-label='Search agency users'
-          className='sm:max-w-sm'
-          placeholder='Search name, email or phone...'
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(1);
-          }}
-        />
-        <select
-          aria-label='User status'
-          className='h-8 rounded-md border bg-background px-2 text-sm'
-          value={status}
-          onChange={(e) => {
-            setStatus(e.target.value);
-            setPage(1);
-          }}
-        >
-          <option value=''>All statuses</option>
-          <option value='true'>Active</option>
-          <option value='false'>Inactive</option>
-        </select>
-      </div>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            {['ID', 'User', 'Contact', 'Status', 'Last login', 'NID', 'Actions'].map((label) => (
-              <TableHead key={label}>{label}</TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((u) => (
-            <TableRow key={u.id}>
-              <TableCell>{u.id}</TableCell>
-              <TableCell>
-                <div className='flex items-center gap-2'>
-                  <Avatar className='size-7'>
-                    <AvatarImage src={hostedImage(u.photo)} />
-                    <AvatarFallback>{u.name?.slice(0, 2)}</AvatarFallback>
-                  </Avatar>
-                  {u.name}
-                </div>
-              </TableCell>
-              <TableCell>
-                <a href={'mailto:' + u.email} className='block hover:underline'>
-                  {u.email}
-                </a>
-                <a href={'tel:' + u.mobile_number} className='text-xs text-muted-foreground'>
-                  {u.mobile_number}
-                </a>
-              </TableCell>
-              <TableCell>
-                <AgencyToggle id={u.id} value={!!u.status} kind='user' disabled={!canWrite} />
-              </TableCell>
-              <TableCell>
-                {u.login_history?.[0]?.login_time?.replace('T', ' ').slice(0, 16) || '-'}
-              </TableCell>
-              <TableCell>
-                <AgencyDocument path={u.nid} label='NID' />
-              </TableCell>
-              <TableCell>
-                {canWrite && (
-                  <AgencyConfirm
-                    label='Reset password'
-                    title='Reset agency user password'
-                    description={
-                      'This signs the user out of all sessions and sends a new password to ' +
-                      u.email +
-                      '.'
-                    }
-                    path={'/user/' + u.id + '/reset-password'}
-                  />
-                )}
-              </TableCell>
-            </TableRow>
-          ))}
-          {!rows.length && (
-            <TableRow>
-              <TableCell colSpan={7} className='h-20 text-center'>
-                No users found.
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-      <div className='flex items-center justify-between gap-2 text-sm'>
-        <span>{filtered.length} users</span>
-        <div className='flex items-center gap-2'>
-          <Button
-            size='sm'
-            variant='outline'
-            disabled={currentPage <= 1}
-            onClick={() => setPage(currentPage - 1)}
+      <ApiDataTable
+        data={rows}
+        columns={columns}
+        caption='Agency users'
+        emptyMessage='No users found.'
+        filters={
+          <DataTableFilters
+            onReset={() => {
+              setSearch('');
+              setStatus('');
+              setPage(1);
+            }}
           >
-            Previous
-          </Button>
-          <span>Page {currentPage}</span>
-          <Button
-            size='sm'
-            variant='outline'
-            disabled={currentPage * limit >= filtered.length}
-            onClick={() => setPage(currentPage + 1)}
-          >
-            Next
-          </Button>
-        </div>
-      </div>
+            <DataTableSearchFilter
+              label='Search agency users'
+              placeholder='Search name, email or phone...'
+              value={search}
+              onChange={(value) => {
+                setSearch(value);
+                setPage(1);
+              }}
+            />
+            <DataTableSelectFilter
+              label='User status'
+              value={status}
+              onChange={(value) => {
+                setStatus(value);
+                setPage(1);
+              }}
+              options={[
+                { value: '', label: 'All statuses' },
+                { value: 'true', label: 'Active' },
+                { value: 'false', label: 'Inactive' }
+              ]}
+            />
+          </DataTableFilters>
+        }
+        pagination={{
+          page: currentPage,
+          pageSize: limit,
+          total: filtered.length,
+          label: 'users',
+          onPageChange: setPage
+        }}
+      />
       {create && canWrite && (
         <AgencyForm mode='user' agencyId={agencyId} onClose={() => setCreate(false)} />
       )}

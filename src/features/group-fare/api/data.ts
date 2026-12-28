@@ -13,13 +13,29 @@ export async function groupFareResponse(request: Request, part = '') {
   const method = request.method;
   if (method === 'GET') {
     if (!part) endpoint = '/admin/group-fare';
+    else if (
+      part === 'booking' ||
+      /^booking\/[1-9]\d*$/.test(part) ||
+      /^[1-9]\d*\/ticket$/.test(part)
+    )
+      endpoint = '/admin/group-fare/' + part;
+    else if (part === 'booking-hold') endpoint = '/admin/group-fare/booking-hold';
     else if (/^\d+\/(v2|booking)$/.test(part)) endpoint = '/admin/group-fare/' + part;
     else if (part === 'report/active/download' || /^\d+\/report\/download$/.test(part))
       endpoint = '/admin/group-fare/' + part;
     else endpoint = paths[part];
-  } else if (method === 'POST' && ['', 'clone', 'booking-hold'].includes(part))
+  } else if (
+    method === 'POST' &&
+    (['', 'clone', 'booking-hold'].includes(part) || /^[1-9]\d*\/ticket\/(send|upload)$/.test(part))
+  )
     endpoint = '/admin/group-fare' + (part ? '/' + part : '');
-  else if (method === 'PATCH' && (!part || /^\d+$/.test(part)))
+  else if (
+    method === 'PATCH' &&
+    (!part ||
+      /^\d+$/.test(part) ||
+      /^booking-hold\/\d+$/.test(part) ||
+      /^[1-9]\d*\/booking\/[1-9]\d*$/.test(part))
+  )
     endpoint = '/admin/group-fare' + (part ? '/' + part : '');
   if (!endpoint)
     return Response.json(
@@ -27,12 +43,31 @@ export async function groupFareResponse(request: Request, part = '') {
       { status: 404 }
     );
   try {
+    const upload = method === 'POST' && part.endsWith('/ticket/upload');
+    let body: BodyInit | undefined;
+    if (upload) {
+      const form = await request.formData();
+      const file = form.get('file');
+      if (
+        !(file instanceof File) ||
+        !file.type.startsWith('image/') ||
+        file.size === 0 ||
+        file.size > 2 * 1024 * 1024
+      )
+        return Response.json(
+          { success: false, message: 'Choose an image up to 2 MB.' },
+          { status: 400 }
+        );
+      body = form;
+    } else if (['POST', 'PATCH'].includes(method)) body = await request.text();
     const response = await backendFetch(
       endpoint + (request.method === 'GET' ? new URL(request.url).search : ''),
       {
         method: request.method,
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: ['POST', 'PATCH'].includes(request.method) ? await request.text() : undefined,
+        headers: upload
+          ? { Accept: 'application/json' }
+          : { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body,
         signal: request.signal
       }
     );

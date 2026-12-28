@@ -1,4 +1,6 @@
 import {
+  IconBrandWhatsapp,
+  IconRefresh,
   IconBook,
   IconCopy,
   IconDownload,
@@ -47,6 +49,7 @@ import {
   IconFolder,
   IconGripVertical,
   IconHelpCircle,
+  IconHistory,
   IconInfoCircle,
   IconItalic,
   IconLayoutDashboard,
@@ -101,6 +104,8 @@ import {
 export type Icon = React.ComponentType<IconProps>;
 
 export const Icons = {
+  whatsapp: IconBrandWhatsapp,
+  refresh: IconRefresh,
   // General
   alertCircle: IconAlertCircle,
   warning: IconAlertTriangle,
@@ -130,6 +135,7 @@ export const Icons = {
   chevronsLeft: IconChevronsLeft,
   chevronsRight: IconChevronsRight,
   chevronsUpDown: IconSelector,
+  history: IconHistory,
 
   // Layout
   dashboard: IconLayoutDashboard,

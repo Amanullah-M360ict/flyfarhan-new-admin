@@ -21,11 +21,53 @@ export function getGroupFares(filters: import('./types').FareFilters, signal?: A
     skip: String((filters.page - 1) * filters.limit),
     limit: String(filters.limit)
   });
-  for (const key of ['type', 'origin', 'destination', 'from_date', 'before_date'] as const)
+  for (const key of [
+    'type',
+    'origin',
+    'destination',
+    'from_date',
+    'before_date',
+    'search'
+  ] as const)
     if (filters[key]) params.set(key, filters[key]);
   if (filters.status === 'true' || filters.status === 'false')
     params.set('is_active', filters.status);
-  return groupFareRequest<import('./types').TGroupFare[]>('?' + params, { signal });
+  return groupFareRequest<import('./types').TGroupFare[]>('?' + params, {
+    signal
+  });
+}
+export function getBookingHolds(
+  filters: import('./booking-hold-types').BookingHoldFilters,
+  signal?: AbortSignal
+) {
+  const query = new URLSearchParams({
+    skip: String((filters.page - 1) * filters.limit),
+    limit: String(filters.limit)
+  });
+  if (['active', 'inactive', 'expired'].includes(filters.status)) {
+    query.set('status', filters.status);
+  }
+  if (filters.q.trim()) query.set('q', filters.q.trim());
+  return groupFareRequest<import('./booking-hold-types').TBookingHold[]>('/booking-hold?' + query, {
+    signal
+  });
+}
+export function updateBookingHold(
+  id: number,
+  payload: import('./booking-hold-types').BookingHoldUpdatePayload
+) {
+  return groupFareRequest('/booking-hold/' + id, {
+    method: 'PATCH',
+    body: JSON.stringify(payload)
+  });
+}
+export function createBookingHold(
+  payload: import('./booking-hold-types').BookingHoldCreatePayload
+) {
+  return groupFareRequest('/booking-hold', {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
 }
 export async function downloadFareReport(id?: number) {
   const response = await fetch(
@@ -57,4 +99,45 @@ export async function downloadFareReport(id?: number) {
   anchor.click();
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function getAllGroupBookings(
+  filters: import('./all-bookings-types').AllBookingsFilters,
+  signal?: AbortSignal
+) {
+  const params = new URLSearchParams({
+    skip: String((filters.page - 1) * filters.limit),
+    limit: String(filters.limit)
+  });
+  if (filters.agency_id) params.set('agency_id', filters.agency_id);
+  if (filters.api_name) params.set('vendor', filters.api_name);
+  if (filters.status && filters.status !== 'all') params.set('status', filters.status);
+  return groupFareRequest<import('./all-bookings-types').TAllGroupFareBooking[]>(
+    '/booking?' + params,
+    { signal }
+  );
+}
+export function updateGroupBooking(
+  fareId: number,
+  bookingId: number,
+  status: 'issued' | 'cancelled'
+) {
+  return groupFareRequest('/' + fareId + '/booking/' + bookingId, {
+    method: 'PATCH',
+    body: JSON.stringify({ status })
+  });
+}
+export function sendGroupTicket(fareId: number, bookingId: number) {
+  return groupFareRequest('/' + fareId + '/ticket/send', {
+    method: 'POST',
+    body: JSON.stringify({ send_only_to: [bookingId] })
+  });
+}
+export function uploadGroupTicket(fareId: number, file: File) {
+  const body = new FormData();
+  body.append('file', file);
+  return groupFareRequest('/' + fareId + '/ticket/upload', {
+    method: 'POST',
+    body
+  });
 }

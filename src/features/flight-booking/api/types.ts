@@ -179,6 +179,8 @@ export interface Tracking {
 }
 
 export interface Segment {
+  leg_group?: string | number;
+  aircraft?: string;
   id: number;
   flight_booking_id: number;
   flight_number: string;
@@ -298,8 +300,8 @@ export interface ManualBookingPrefill {
     departureLocation: string;
     arrivalLocation: string;
   }>;
-  flights: Array<Record<string, any> & { segment_key: string }>;
-  travelers: Array<Record<string, any> & { key: string }>;
+  flights: Array<Record<string, unknown> & { segment_key: string }>;
+  travelers: ManualBookingTraveler[];
   ssr?: Array<{
     passenger_key: number;
     leg_id?: string;
@@ -320,9 +322,9 @@ export interface FailedBookingDetail extends Omit<
   api_search_id: string | null;
   api_session_id: string | null;
   request_id: string | null;
-  request_snapshot: Record<string, any>;
-  itinerary_snapshot: Record<string, any>;
-  booking_snapshot: Record<string, any>;
+  request_snapshot: Record<string, unknown>;
+  itinerary_snapshot: Record<string, unknown>;
+  booking_snapshot: Record<string, unknown>;
   manual_booking_prefill: ManualBookingPrefill;
 }
 
@@ -386,3 +388,70 @@ export interface FareReloadResult {
 }
 
 // ─── Action ─────────────────────────────────────────────────────────────────
+
+export interface ManualBookingTraveler extends Record<string, unknown> {
+  key: string;
+  type?: string;
+  reference?: string;
+  title?: string;
+  first_name?: string;
+  last_name?: string;
+  phone?: string;
+  contact_number?: string;
+  email?: string;
+  date_of_birth?: string;
+  gender?: string;
+  passport_number?: string;
+  passport_expiry_date?: string;
+  issuing_country?: string | number;
+  nationality?: string | number;
+  is_lead_passenger?: boolean;
+  ticket_number?: string;
+  ticket_status?: string;
+  fareV2?: Record<string, unknown>;
+  fare?: Record<string, unknown>;
+}
+export interface PnrImportData {
+  agency_id?: number | string;
+  gds_pnr?: string;
+  airline_pnr?: string;
+  api_booking_ref?: string;
+  status?: 'booked' | 'processing' | 'issued';
+  passenger_data?: ManualBookingTraveler[];
+  flight_details?: {
+    api?: string;
+    journey_type?: string;
+    refundable?: boolean;
+    carrier_code?: string;
+    fareV2?: Record<string, unknown>;
+    passengers?: { type?: string; fareV2?: Record<string, unknown> }[];
+    flights?: {
+      options?: {
+        departure?: PnrLocation;
+        arrival?: PnrLocation;
+        elapsedTime?: number | string;
+        carrier?: {
+          carrier_marketing_code?: string;
+          carrier_marketing_flight_number?: string | number;
+          cabin_class?: string;
+          booking_class?: string;
+          carrier_aircraft_name?: string;
+          carrier_aircraft_code?: string;
+        };
+      }[];
+    }[];
+    availability?: {
+      segments?: {
+        origin?: string;
+        destination?: string;
+        passenger?: { baggage_count?: string | number; baggage_unit?: string }[];
+      }[];
+    }[];
+  };
+}
+interface PnrLocation {
+  airport_code?: string;
+  date?: string;
+  time?: string;
+  terminal?: string;
+}

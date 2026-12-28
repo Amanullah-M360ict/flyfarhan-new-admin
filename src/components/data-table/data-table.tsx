@@ -11,6 +11,7 @@ import {
   Subscribe
 } from '@tanstack/react-table';
 import { cn } from '@/lib/utils';
+import { dataTableBorderClassName, dataTableDensityClassName } from './data-table-styles';
 import * as React from 'react';
 
 import type { DataTableFeatures } from '@/lib/data-table-features';
@@ -101,7 +102,11 @@ function DataTableLayout<TData extends RowData>({
       })}
     >
       {() => (
-        <Table style={getColumnSizingStyle(table)} {...props}>
+        <Table
+          className={cn(dataTableBorderClassName, dataTableDensityClassName)}
+          style={getColumnSizingStyle(table)}
+          {...props}
+        >
           {children}
         </Table>
       )}
@@ -124,7 +129,7 @@ function DataTableHeader<TData extends RowData>({ table }: DataTableHeaderProps<
     >
       {() => (
         // z-30 keeps the sticky header above pinned body cells (z-20) while scrolling
-        <TableHeader className='sticky top-0 z-30 bg-muted'>
+        <TableHeader className='sticky top-0 z-30 bg-card'>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id} className='group/row'>
               {headerGroup.headers.map((header) => (
@@ -160,7 +165,7 @@ function DataTableHeadCell<TData extends RowData>({
         <TableHead
           aria-sort={ariaSort}
           colSpan={header.colSpan}
-          className={cn('overflow-hidden', pinned && 'bg-muted')}
+          className={cn('overflow-hidden', pinned && 'bg-card')}
           style={getColumnPinningStyle(header.column)}
         >
           {header.isPlaceholder ? null : <FlexRender header={header} />}

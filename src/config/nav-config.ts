@@ -1,4 +1,4 @@
-import { NavGroup } from "@/types";
+import { NavGroup } from '@/types';
 
 /**
  * Navigation configuration with RBAC support
@@ -35,146 +35,162 @@ import { NavGroup } from "@/types";
  */
 export const navGroups: NavGroup[] = [
   {
-    label: "Overview",
+    label: 'Overview',
     items: [
       {
-        title: "Dashboard",
-        url: "/dashboard/overview",
-        icon: "dashboard",
+        title: 'Dashboard',
+        url: '/dashboard/overview',
+        icon: 'dashboard',
         isActive: false,
-        shortcut: ["d", "d"],
-        items: [],
-      },
-    ],
+        shortcut: ['d', 'd'],
+        items: []
+      }
+    ]
   },
   {
-    label: "B2B",
-    icon: "teams",
+    label: 'B2B',
+    icon: 'teams',
     collapsible: true,
     defaultOpen: false,
     items: [
       {
-        title: "B2B Flight Bookings",
-        url: "/dashboard/flight-booking",
-        icon: "plane",
+        title: 'B2B Flight Bookings',
+        url: '/dashboard/flight-booking',
+        icon: 'plane',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Flight Booking" },
+        access: { permission: 'B2B - Flight Booking' }
       },
       {
-        title: "Manual Flight Booking",
-        url: "/dashboard/flight-booking/manual-booking",
-        icon: "add",
+        title: 'Manual Flight Booking',
+        url: '/dashboard/flight-booking/manual-booking',
+        icon: 'add',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Flight Booking" },
+        access: { permission: 'B2B - Flight Booking' }
       },
       {
-        title: "Failed Flight Bookings",
-        url: "/dashboard/flight-booking/failed",
-        icon: "alertCircle",
+        title: 'Failed Flight Bookings',
+        url: '/dashboard/flight-booking/failed',
+        icon: 'alertCircle',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Flight Booking" },
+        access: { permission: 'B2B - Flight Booking' }
       },
       {
-        title: "Refund, Reissue & Void",
-        url: "/dashboard/refund-reissue-void",
-        icon: "plane",
+        title: 'Refund, Reissue & Void',
+        url: '/dashboard/refund-reissue-void',
+        icon: 'plane',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Refund Reissue Void" },
+        access: { permission: 'B2B - Refund Reissue Void' }
       },
       {
-        title: "Agencies",
-        url: "/dashboard/agency",
-        icon: "teams",
+        title: 'Agencies',
+        url: '/dashboard/agency',
+        icon: 'teams',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Agency" },
+        access: { permission: 'B2B - Agency' }
       },
       {
-        title: "Overdraft Requests",
-        url: "/dashboard/overdraft-requests",
-        icon: "billing",
+        title: 'Overdraft Requests',
+        url: '/dashboard/overdraft-requests',
+        icon: 'billing',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Overdraft Requests" },
+        access: { permission: 'B2B - Overdraft Requests' }
       },
       {
-        title: "Agency Overdrafts",
-        url: "/dashboard/agency-overdraft",
-        icon: "billing",
+        title: 'Agency Overdrafts',
+        url: '/dashboard/agency-overdraft',
+        icon: 'billing',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Agency Overdrafts" },
+        access: { permission: 'B2B - Agency Overdrafts' }
       },
       {
-        title: "Hotel Bookings",
-        url: "/dashboard/hotel-booking",
-        icon: "billing",
+        title: 'Hotel Bookings',
+        url: '/dashboard/hotel-booking',
+        icon: 'billing',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Hotel Booking" },
+        access: { permission: 'B2B - Hotel Booking' }
       },
       {
-        title: "Search History",
-        url: "/dashboard/search-history",
-        icon: "search",
+        title: 'Search History',
+        url: '/dashboard/search-history',
+        icon: 'search',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Search History" },
+        access: { permission: 'B2B - Search History' }
       },
       {
-        title: "Agency Invoice",
-        url: "/dashboard/agency-invoice",
-        icon: "billing",
+        title: 'Agency Invoice',
+        url: '/dashboard/agency-invoice',
+        icon: 'billing',
         isActive: false,
         items: [],
-        access: { permission: "B2B - Agency Invoice" },
-      },
-    ],
+        access: { permission: 'B2B - Agency Invoice' }
+      }
+    ]
   },
   {
-    label: "B2C",
-    icon: "user",
+    label: 'B2C',
+    icon: 'user',
     collapsible: true,
     defaultOpen: false,
     items: [
       {
-        title: "Flight Bookings",
-        url: "/dashboard/b2c-flight-booking",
-        icon: "plane",
+        title: 'Flight Bookings',
+        url: '/dashboard/b2c-flight-booking',
+        icon: 'plane',
         isActive: false,
         items: [],
-        access: { permission: "B2C - Flight Booking" },
-      },
-    ],
+        access: { permission: 'B2C - Flight Booking' }
+      }
+    ]
   },
   {
-    label: "Group Fare Management",
-    icon: "plane",
+    label: 'Group Fare Management',
+    icon: 'plane',
     collapsible: true,
     defaultOpen: false,
     items: [
       {
-        title: "Group Fare List",
-        url: "/dashboard/group-fare-list?status=true",
-        icon: "list",
+        title: 'Group Fare List',
+        url: '/dashboard/group-fare-list?status=true',
+        icon: 'list',
         isActive: false,
         items: [],
-        access: { permission: "Group Fare - View Group Fare" },
+        access: { permission: 'Group Fare - View Group Fare' }
       },
       {
-        title: "New Group Fare",
-        url: "/dashboard/group-fare-add",
-        icon: "add",
+        title: 'New Group Fare',
+        url: '/dashboard/group-fare-add',
+        icon: 'add',
         isActive: false,
         items: [],
-        access: { permission: "Group Fare - New Group Fare" },
+        access: { permission: 'Group Fare - New Group Fare' }
       },
-    ],
-  },
+      {
+        title: 'Booking Hold',
+        url: '/dashboard/booking-hold',
+        icon: 'history',
+        isActive: false,
+        items: [],
+        access: { permission: 'Group Fare - Booking Hold' }
+      },
+      {
+        title: 'All Bookings',
+        url: '/dashboard/group-fare-all-bookings',
+        icon: 'book',
+        isActive: false,
+        items: [],
+        access: { permission: 'Group Fare - All Bookings' }
+      }
+    ]
+  }
   // {
   //   label: '',
   //   items: [

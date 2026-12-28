@@ -22,6 +22,8 @@ interface TicketSendProps {
   onSuccess?: () => void;
 }
 
+const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
 const TicketSend = ({ id, onSuccess }: TicketSendProps) => {
   const [recipients, setRecipients] = useState<string[]>([]);
   const [newRecipient, setNewRecipient] = useState('');
@@ -31,8 +33,6 @@ const TicketSend = ({ id, onSuccess }: TicketSendProps) => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [open, setOpen] = useState(false);
-
-  const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   const addRecipient = () => {
     if (newRecipient && isValidEmail(newRecipient)) {

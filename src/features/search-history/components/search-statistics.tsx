@@ -5,14 +5,7 @@ import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import {
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell
-} from '@/components/ui/table';
+import { ApiDataTable } from '@/components/data-table/api-data-table';
 import { hostedImage } from '@/features/flight-booking/utils';
 import type { TSearchHistoryStatisticsPeriod } from '../api/types';
 import { historyDate, historyNumber, tripLabel } from '../utils';
@@ -129,62 +122,43 @@ function PeriodStatistics({ data }: { data: TSearchHistoryStatisticsPeriod }) {
         {categories.map(([value, label]) => (
           <TabsContent key={value} value={value}>
             <div className='max-h-48 overflow-y-auto'>
-              <Table>
-                <TableHeader className='sticky top-0 z-10 bg-muted'>
-                  <TableRow>
-                    <TableHead className='h-7 w-12 text-xs'>Rank</TableHead>
-                    <TableHead className='h-7 text-xs'>{label}</TableHead>
-                    <TableHead className='h-7 text-right text-xs'>Searches</TableHead>
-                    {(value === 'routes' || value === 'agencies') && (
-                      <TableHead className='h-7 text-right text-xs'>Flights</TableHead>
-                    )}
-                    {value === 'routes' && (
-                      <>
-                        <TableHead className='h-7 text-right text-xs'>Agencies</TableHead>
-                        <TableHead className='h-7 text-xs'>Departure dates</TableHead>
-                      </>
-                    )}
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {rankings[value].map((row, index) => (
-                    <TableRow key={index} className='even:bg-muted/30 hover:bg-primary/5'>
-                      <TableCell className='py-1.5 text-xs text-muted-foreground'>
-                        {row.rank}
-                      </TableCell>
-                      <TableCell className='py-1.5 text-xs'>{row.name}</TableCell>
-                      <TableCell className='py-1.5 text-right text-xs tabular-nums'>
-                        {historyNumber(row.searches)}
-                      </TableCell>
-                      {(value === 'routes' || value === 'agencies') && (
-                        <TableCell className='py-1.5 text-right text-xs tabular-nums'>
-                          {historyNumber(row.flights)}
-                        </TableCell>
-                      )}
-                      {value === 'routes' && (
-                        <>
-                          <TableCell className='py-1.5 text-right text-xs tabular-nums'>
-                            {historyNumber(row.agencies)}
-                          </TableCell>
-                          <TableCell className='max-w-60 py-1.5 text-xs whitespace-normal'>
-                            {row.dates?.map((d) => historyDate(d)).join(', ') || '-'}
-                          </TableCell>
-                        </>
-                      )}
-                    </TableRow>
-                  ))}
-                  {!rankings[value].length && (
-                    <TableRow>
-                      <TableCell
-                        colSpan={6}
-                        className='h-16 text-center text-xs text-muted-foreground'
-                      >
-                        No ranking data for this period.
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
+              <ApiDataTable<RankingRow>
+                data={rankings[value]}
+                getRowId={(row) => row.rank}
+                caption={label + ' ranking'}
+                emptyMessage='No ranking data for this period.'
+                columns={[
+                  { accessorKey: 'rank', header: 'Rank', width: 48 },
+                  { id: 'name', header: label, cell: (row) => row.name },
+                  {
+                    id: 'searches',
+                    header: 'Searches',
+                    align: 'right',
+                    cell: (row) => historyNumber(row.searches)
+                  },
+                  {
+                    id: 'flights',
+                    header: 'Flights',
+                    align: 'right',
+                    hidden: value !== 'routes' && value !== 'agencies',
+                    cell: (row) => historyNumber(row.flights)
+                  },
+                  {
+                    id: 'agencies',
+                    header: 'Agencies',
+                    align: 'right',
+                    hidden: value !== 'routes',
+                    cell: (row) => historyNumber(row.agencies)
+                  },
+                  {
+                    id: 'dates',
+                    header: 'Departure dates',
+                    hidden: value !== 'routes',
+                    wrap: true,
+                    cell: (row) => row.dates?.map((d) => historyDate(d)).join(', ') || '-'
+                  }
+                ]}
+              />
             </div>
           </TabsContent>
         ))}

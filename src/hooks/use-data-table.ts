@@ -9,6 +9,7 @@ import {
   useTable
 } from '@tanstack/react-table';
 import {
+  throttle,
   parseAsInteger,
   parseAsStringEnum,
   useQueryState,
@@ -100,12 +101,11 @@ function useDataTable<TData extends RowData>({
       history,
       scroll,
       shallow,
-      throttleMs,
-      debounceMs,
+      limitUrlUpdates: throttle(throttleMs),
       clearOnDefault,
       startTransition
     }),
-    [history, scroll, shallow, throttleMs, debounceMs, clearOnDefault, startTransition]
+    [history, scroll, shallow, throttleMs, clearOnDefault, startTransition]
   );
 
   const [initialTableState] = React.useState(initialState);

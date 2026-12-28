@@ -36,7 +36,7 @@ export function DueTimeUpdate({ id, currentDate }: { id: number; currentDate?: s
     <>
       <Button
         size='sm'
-        className='bg-red-600 text-white hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500'
+        variant='destructive'
         onClick={() => {
           setDate(currentDate?.replace(' ', 'T').slice(0, 16) ?? '');
           setOpen(true);

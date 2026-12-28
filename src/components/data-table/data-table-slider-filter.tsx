@@ -113,31 +113,26 @@ function DataTableSliderFilterContent<TData extends RowData>({
   const columnFilterValue: RangeValue | undefined = bounds
     ? [bounds[0] ?? min, bounds[1] ?? max]
     : undefined;
-  const range: RangeValue = columnFilterValue ?? [min, max];
+  const [rangeFrom, rangeTo]: RangeValue = columnFilterValue ?? [min, max];
+  const range: RangeValue = [rangeFrom, rangeTo];
 
   const formatValue = React.useCallback((value: number) => {
     return value.toLocaleString(undefined, { maximumFractionDigits: 2 });
   }, []);
 
-  const onFromInputChange = React.useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      const numValue = Number(event.target.value);
-      if (!Number.isNaN(numValue) && numValue >= min && numValue <= range[1]) {
-        column.setFilterValue([numValue, range[1]]);
-      }
-    },
-    [column, min, range]
-  );
+  const onFromInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const numValue = Number(event.target.value);
+    if (!Number.isNaN(numValue) && numValue >= min && numValue <= rangeTo) {
+      column.setFilterValue([numValue, rangeTo]);
+    }
+  };
 
-  const onToInputChange = React.useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      const numValue = Number(event.target.value);
-      if (!Number.isNaN(numValue) && numValue <= max && numValue >= range[0]) {
-        column.setFilterValue([range[0], numValue]);
-      }
-    },
-    [column, max, range]
-  );
+  const onToInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const numValue = Number(event.target.value);
+    if (!Number.isNaN(numValue) && numValue <= max && numValue >= rangeFrom) {
+      column.setFilterValue([rangeFrom, numValue]);
+    }
+  };
 
   const onSliderValueChange = React.useCallback(
     (value: number | readonly number[]) => {
@@ -207,7 +202,7 @@ function DataTableSliderFilterContent<TData extends RowData>({
                 placeholder={min.toString()}
                 min={min}
                 max={max}
-                value={range[0]?.toString()}
+                value={rangeFrom?.toString()}
                 onChange={onFromInputChange}
                 className={cn('w-24', unit && 'pe-8')}
               />
@@ -231,7 +226,7 @@ function DataTableSliderFilterContent<TData extends RowData>({
                 placeholder={max.toString()}
                 min={min}
                 max={max}
-                value={range[1]?.toString()}
+                value={rangeTo?.toString()}
                 onChange={onToInputChange}
                 className={cn('w-24', unit && 'pe-8')}
               />

@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {credentialsFromResponse,safeReturnPath} from '../src/lib/auth/session-core.ts';
+const valid={access_token:'access',refresh_token:'refresh',expires_in:60};
+test('valid session computes expiry from response receipt time',()=>assert.deepEqual(credentialsFromResponse(valid,1000),{accessToken:'access',refreshToken:'refresh',expiresAt:61000}));
+test('legacy token response remains compatible',()=>assert.equal(credentialsFromResponse({token:'legacy',refresh_token:'refresh',expires_in:60},0).accessToken,'legacy'));
+test('invalid response shapes are rejected',()=>{for(const response of [null,undefined,false,42,'token',[]])assert.throws(()=>credentialsFromResponse(response),/Invalid authentication response/);});
+test('access and refresh tokens must be nonempty strings',()=>{for(const patch of [{access_token:''},{access_token:3},{refresh_token:''},{refresh_token:3}])assert.throws(()=>credentialsFromResponse({...valid,...patch}),/Invalid authentication response/);});
+test('expiry must be a positive finite number',()=>{for(const expires_in of [0,-1,Infinity,NaN,'60'])assert.throws(()=>credentialsFromResponse({...valid,expires_in}),/Invalid authentication response/);});
+test('overflowing expiry is rejected',()=>assert.throws(()=>credentialsFromResponse({...valid,expires_in:Number.MAX_VALUE}),/Invalid token expiry/));
+test('dashboard deep links and filters are preserved',()=>assert.equal(safeReturnPath('/dashboard/agency?page=2'),'/dashboard/agency?page=2'));
+test('external URLs and unrelated routes use dashboard fallback',()=>{for(const url of [null,'https://example.com','//example.com','/auth/sign-in','/dashboard-evil','/dashboard\\evil'])assert.equal(safeReturnPath(url),'/dashboard/overview');});

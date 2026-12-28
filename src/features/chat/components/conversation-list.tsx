@@ -1,13 +1,13 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { Icons } from '@/components/icons';
-import { motion } from 'motion/react';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
-import type { Conversation } from '../utils/types';
+import {useMemo,useState} from 'react';
+import {Icons} from '@/components/icons';
+import {motion} from 'motion/react';
+import {Avatar,AvatarFallback} from '@/components/ui/avatar';
+import {Badge} from '@/components/ui/badge';
+import {Input} from '@/components/ui/input';
+import {cn} from '@/lib/utils';
+import type {Conversation} from '../utils/types';
 
 const statusDotColor = {
   online: 'bg-green-500',

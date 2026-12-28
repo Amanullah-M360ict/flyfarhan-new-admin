@@ -12,8 +12,13 @@ export interface SessionCredentials {
   expiresAt: number;
 }
 
-export function credentialsFromResponse(data: any, receivedAt = Date.now()): SessionCredentials {
-  const accessToken = data?.access_token || data?.token;
+export function credentialsFromResponse(
+  response: unknown,
+  receivedAt = Date.now()
+): SessionCredentials {
+  if (!response || typeof response !== 'object') throw new Error('Invalid authentication response');
+  const data = response as Record<string, unknown>;
+  const accessToken = data.access_token || data.token;
   if (
     typeof accessToken !== 'string' ||
     !accessToken ||

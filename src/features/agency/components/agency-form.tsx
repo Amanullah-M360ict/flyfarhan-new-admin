@@ -167,7 +167,7 @@ export function AgencyForm({
           path: [f.name],
           message: `Use at most ${f.max} characters`
         });
-      else if (value && f.type === 'email' && !z.string().email().safeParse(value).success)
+      else if (value && f.type === 'email' && !z.email().safeParse(value).success)
         ctx.addIssue({ code: 'custom', path: [f.name], message: 'Enter a valid email' });
     }
     for (const key of hasLookups

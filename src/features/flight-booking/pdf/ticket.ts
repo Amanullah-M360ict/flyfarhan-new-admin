@@ -34,9 +34,6 @@ function extractAirportName(airportString: string): string {
   const match = airportString.match(/^([^(]+)/);
   return match ? match[1].trim() : airportString;
 }
-function removeCheckedPrefix(text: string): string {
-  return text.replace(/^Checked:\s*/, '');
-}
 
 function formatDuration(minutes: number): string {
   const hours = Math.floor(minutes / 60);
@@ -80,7 +77,7 @@ export function buildTicketHtml(body: TB2BFlightBookingDetails) {
   // page break code
   // ${index < body.segment.length - 1 ? '<div style="page-break-before: always;"></div>' : ""}
   const flightSegmentsHtml = body.segment
-    .map((segment, index) => {
+    .map((segment) => {
       const departureDate = formatFlightDate(segment.departure_date);
       const originCode = extractAirportCode(segment.origin);
       const originName = extractAirportName(segment.origin);

@@ -74,7 +74,7 @@ const formSchema = z.object({
     z.object({
       id: z.number(),
       phone: z.string().min(1, 'Phone is required'),
-      email: z.string().email('Invalid email address'),
+      email: z.email('Invalid email address'),
       is_lead_passenger: z.boolean(),
       ticket_number: z.string().min(1, 'Ticket number is required'),
       ticket_status: z.string().min(1, 'Ticket status is required'),

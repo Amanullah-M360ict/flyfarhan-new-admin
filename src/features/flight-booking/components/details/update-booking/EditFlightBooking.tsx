@@ -522,7 +522,7 @@ const EditFlightBooking = ({ bookingData, flightAPI }: EditFlightBookingProps) =
                 <h3 className='flex items-center gap-2 font-semibold'>
                   <span>👤</span> PASSENGER INFORMATION
                 </h3>
-                {bookingData?.traveler?.map((passenger: any, index: number) => (
+                {bookingData?.traveler?.map((passenger, index) => (
                   <Card key={passenger.id} className='overflow-hidden'>
                     <CardContent className='min-w-0 space-y-4 overflow-x-auto p-4'>
                       <table className='w-full border-collapse text-sm'>

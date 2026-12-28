@@ -91,3 +91,11 @@ export interface TAgencyUser {
 }
 
 export type Lookup = { id: number; name?: string; username?: string };
+
+export type AgencyListFilterValues = {
+  q: string;
+  status: string;
+  type: string;
+  reputation: string;
+};
+export type AgencyListParams = AgencyListFilterValues & { page: number; limit: number };

@@ -1,8 +1,9 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useAppForm } from '@/lib/form';
+import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
 import { groupFareRequest } from '../api/service';
@@ -55,6 +56,10 @@ function CellEditor({
   const client = useQueryClient(),
     busy = useRef(false),
     cancelled = useRef(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
   const numeric = field !== 'pnr';
   const mutation = useMutation({
     mutationFn: (next: string | number) =>
@@ -95,29 +100,33 @@ function CellEditor({
   });
   return (
     <form
+      aria-label={'Edit ' + field.replaceAll('_', ' ')}
       className='w-28 [&_label]:sr-only'
       onSubmit={(event) => {
         event.preventDefault();
         void form.handleSubmit();
       }}
-      onBlur={() => {
-        if (!cancelled.current) void form.handleSubmit();
-      }}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          cancelled.current = true;
-          onClose();
-        }
-      }}
     >
-      <form.AppField
+      <form.Field
         name='value'
         children={(input) => (
-          <input.TextField
-            label={field.replaceAll('_', ' ')}
+          <Input
+            aria-label={field.replaceAll('_', ' ')}
+            value={input.state.value}
+            onChange={(event) => input.handleChange(event.target.value)}
+            onBlur={() => {
+              input.handleBlur();
+              if (!cancelled.current) void form.handleSubmit();
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.preventDefault();
+                cancelled.current = true;
+                onClose();
+              }
+            }}
             inputMode={numeric ? 'decimal' : 'text'}
-            autoFocus
+            ref={inputRef}
             disabled={mutation.isPending}
             className='h-8 rounded-md text-sm'
           />

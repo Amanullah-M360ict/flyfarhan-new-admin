@@ -13,18 +13,21 @@ function useOverviewQueries(email: string, enabled: boolean) {
   const balances = useQuery({ ...agencyBalancesQuery(email), enabled });
   useEffect(() => {
     if (process.env.NODE_ENV === 'development' && enabled && dashboard.data !== undefined) {
+      // oxlint-disable-next-line no-console -- Browser data logging explicitly requested for overview debugging.
       console.log('[Overview] Dashboard data:', dashboard.data);
     }
   }, [enabled, dashboard.data]);
 
   useEffect(() => {
     if (process.env.NODE_ENV === 'development' && enabled && requests.data !== undefined) {
+      // oxlint-disable-next-line no-console -- Browser data logging explicitly requested for overview debugging.
       console.log('[Overview] Agency requests:', requests.data);
     }
   }, [enabled, requests.data]);
 
   useEffect(() => {
     if (process.env.NODE_ENV === 'development' && enabled && balances.data !== undefined) {
+      // oxlint-disable-next-line no-console -- Browser data logging explicitly requested for overview debugging.
       console.log('[Overview] Agency balances:', balances.data);
     }
   }, [enabled, balances.data]);

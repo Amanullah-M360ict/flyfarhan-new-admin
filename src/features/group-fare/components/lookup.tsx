@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -34,6 +34,7 @@ export function LookupSelect({
     [search, setSearch] = useState(''),
     [selected, setSelected] = useState<{ value: string; label: string } | null>(null);
   const [deferred, setDeferred] = useState('');
+  const listId = useId();
   useEffect(() => {
     const timer = setTimeout(() => setDeferred(search), 350);
     return () => clearTimeout(timer);
@@ -42,12 +43,31 @@ export function LookupSelect({
     ...groupFareQueries.lookup(kind, deferred),
     enabled: open
   });
-  const title = (item: Lookup) =>
-    kind === 'flights'
-      ? `${item.origin} - ${item.destination} | ${item.carrier} ${item.flight_number}`
-      : item.agency_name ||
+  const valueOf = (item: Lookup) =>
+    kind === 'agencies' || kind === 'countries' || kind === 'flights'
+      ? String(item.id)
+      : kind === 'vendors'
+        ? String(item.api)
+        : kind === 'airports'
+          ? String(item.iata_code)
+          : String(item.code);
+  const title = (item: Lookup) => {
+    if (kind !== 'flights')
+      return (
+        item.agency_name ||
         item.api ||
-        [item.iata_code || item.code, item.name].filter(Boolean).join(' - ');
+        [item.iata_code || item.code, item.name].filter(Boolean).join(' - ')
+      );
+    return (
+      [
+        [item.origin, item.destination].filter(Boolean).join(' - '),
+        [item.carrier, item.flight_number].filter(Boolean).join(' ')
+      ]
+        .filter(Boolean)
+        .join(' | ') ||
+      (item.name ?? String(item.id))
+    );
+  };
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
@@ -59,6 +79,7 @@ export function LookupSelect({
             aria-label={label}
             role='combobox'
             aria-expanded={open}
+            aria-controls={open ? listId : undefined}
             className='w-full min-w-0 justify-between font-normal'
           />
         }
@@ -70,18 +91,10 @@ export function LookupSelect({
               : selected?.value === value
                 ? selected.label
                 : title(
-                    (query.data?.data ?? []).find(
-                      (item) =>
-                        String(
-                          kind === 'agencies' || kind === 'countries'
-                            ? item.id
-                            : kind === 'vendors'
-                              ? item.api
-                              : kind === 'airports'
-                                ? item.iata_code
-                                : item.code
-                        ) === value
-                    ) ?? { id: 0, name: value }
+                    (query.data?.data ?? []).find((item) => valueOf(item) === value) ?? {
+                      id: 0,
+                      name: value
+                    }
                   )
             : label}
         </span>
@@ -94,7 +107,7 @@ export function LookupSelect({
             onValueChange={setSearch}
             placeholder={'Search ' + label.toLowerCase()}
           />
-          <CommandList>
+          <CommandList id={listId}>
             {onClear && (
               <CommandItem
                 value='clear-selection'
@@ -124,15 +137,7 @@ export function LookupSelect({
                 value={String(item.id)}
                 onSelect={() => {
                   setSelected({
-                    value: String(
-                      kind === 'agencies' || kind === 'countries'
-                        ? item.id
-                        : kind === 'vendors'
-                          ? item.api
-                          : kind === 'airports'
-                            ? item.iata_code
-                            : item.code
-                    ),
+                    value: valueOf(item),
                     label: title(item)
                   });
                   onSelect(item);

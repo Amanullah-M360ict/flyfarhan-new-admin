@@ -35,7 +35,9 @@ export function EditFare() {
         <Button
           size='sm'
           variant='outline'
-          render={<Link href='/dashboard/group-fare-list?status=true' />}
+          render={
+            <Link aria-label='View group fares' href='/dashboard/group-fare-list?status=true' />
+          }
         >
           Back to group fares
         </Button>

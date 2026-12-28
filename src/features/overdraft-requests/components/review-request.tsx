@@ -20,7 +20,7 @@ import { requestQueries, requestMutations } from '../api/queries';
 import { decisionOptions, type OverdraftRequest } from '../api/types';
 import { requestSchema } from '../schema';
 const formSchema = requestSchema.extend({
-  admin_note: requestSchema.shape.admin_note.removeDefault()
+  admin_note: requestSchema.shape.admin_note.unwrap()
 });
 export function ReviewRequest({
   data,

@@ -19,7 +19,7 @@ export default function FlightTracking({
   agency_info,
   trackingFor
 }: FlightTrackingProps) {
-  const sortedTrackings = [...trackings].sort(
+  const sortedTrackings = trackings.toSorted(
     (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   );
 

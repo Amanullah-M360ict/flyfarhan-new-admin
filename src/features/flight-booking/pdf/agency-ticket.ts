@@ -1,12 +1,12 @@
 import type { TB2BFlightBookingDetails } from '../api/types';
 import { imgHostLink } from '../utils';
-function groupSegmentsByLeg(segments: any[]) {
-  const groups: Record<string, any[]> = {};
+function groupSegmentsByLeg(segments: TB2BFlightBookingDetails['segment']) {
+  const groups: Record<string, TB2BFlightBookingDetails['segment']> = {};
   segments.forEach((segment) => {
-    if (!groups[segment.leg_group]) {
-      groups[segment.leg_group] = [];
+    if (!groups[String(segment.leg_group ?? '0')]) {
+      groups[String(segment.leg_group ?? '0')] = [];
     }
-    groups[segment.leg_group].push(segment);
+    groups[String(segment.leg_group ?? '0')].push(segment);
   });
   return Object.values(groups);
 }
@@ -46,7 +46,7 @@ function extractAirportName(airportString: string | null | undefined): string {
   return match ? match[1].trim() : airportString;
 }
 
-function calculateTotalDuration(segments: any[]): string {
+function calculateTotalDuration(segments: TB2BFlightBookingDetails['segment']): string {
   const totalMinutes = segments.reduce((sum, segment) => sum + (Number(segment.duration) || 0), 0);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
@@ -69,8 +69,7 @@ export function buildTicketHtml(body: TB2BFlightBookingDetails) {
   <html lang="en">
     <head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://m360-trabill.s3.ap-south-1.amazonaws.com data:; style-src 'unsafe-inline'; font-src 'self' data:; form-action 'none'">
       <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initBanner Image List
-ial-scale=1.0" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>E-Ticket</title>
       <style>
         * {
@@ -800,12 +799,13 @@ text-align: right;
               </thead>
               <tbody>
                 ${(() => {
-                  const groups: any = {};
+                  const groups: Record<string, { total: number; count: number }> = {};
                   body.traveler.forEach((trav) => {
                     if (!groups[trav.type]) {
                       groups[trav.type] = { total: 0, count: 0 };
                     }
-                    groups[trav.type].total += (Number(trav.fare?.base_fare) || 0) + (Number(trav.fare?.total_tax) || 0);
+                    groups[trav.type].total +=
+                      (Number(trav.fare?.base_fare) || 0) + (Number(trav.fare?.total_tax) || 0);
                     groups[trav.type].count += 1;
                   });
 

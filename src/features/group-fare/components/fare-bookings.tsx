@@ -4,19 +4,67 @@ import Link from 'next/link';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import {
-  Table,
-  TableHeader,
-  TableRow,
-  TableHead,
-  TableBody,
-  TableCell
-} from '@/components/ui/table';
+import { ApiDataTable, type ApiDataColumn } from '@/components/data-table/api-data-table';
+import type { TGroupFareBookingPax } from '../api/booking-types';
 import { useFareAccess } from '../hooks/use-fare-access';
 import { fareBookingsQuery } from '../api/queries';
 import { AgencyDocument } from '@/features/agency/components/agency-actions';
 const amount = (value: unknown) =>
   Number(value ?? 0).toLocaleString('en-BD', { maximumFractionDigits: 2 });
+const passengerColumns: ApiDataColumn<TGroupFareBookingPax>[] = [
+  {
+    id: '0',
+    header: 'Reference / passenger',
+    cell: (pax) => (
+      <>
+        {pax.first_name} {pax.last_name}
+        <div className='text-muted-foreground'>{pax.reference}</div>
+      </>
+    )
+  },
+  {
+    id: '1',
+    header: 'Birth / gender',
+    cell: (pax) => (
+      <>
+        {pax.date_of_birth}
+        <div className='text-muted-foreground'>{pax.gender}</div>
+      </>
+    )
+  },
+  {
+    id: '2',
+    header: 'Passport / expiry',
+    cell: (pax) => (
+      <>
+        {pax.passport_number}
+        <div className='text-muted-foreground'>{pax.passport_exp_date}</div>
+      </>
+    )
+  },
+  {
+    id: '3',
+    header: 'Contact',
+    cell: (pax) => (
+      <>
+        {pax.email}
+        <div className='text-muted-foreground'>{pax.phone}</div>
+      </>
+    )
+  },
+  {
+    id: '4',
+    header: 'Documents',
+    cell: (pax) => (
+      <>
+        <div className='flex gap-2'>
+          <AgencyDocument path={pax.passport_copy ?? undefined} label='Passport' />
+          <AgencyDocument path={pax.visa_copy ?? undefined} label='Visa' />
+        </div>
+      </>
+    )
+  }
+];
 export function FareBookings({ id }: { id: number }) {
   const access = useFareAccess();
   const query = useQuery({ ...fareBookingsQuery(id), enabled: access.canRead });
@@ -40,7 +88,12 @@ export function FareBookings({ id }: { id: number }) {
           <Button
             size='sm'
             variant='outline'
-            render={<Link href='/dashboard/group-fare-list?status=true' />}
+            render={
+              <Link
+                aria-label='Back to group fares'
+                href='/dashboard/group-fare-list?status=true'
+              />
+            }
           >
             Back to group fares
           </Button>
@@ -97,52 +150,11 @@ export function FareBookings({ id }: { id: number }) {
                   Passenger details ({booking.pax?.length ?? 0})
                 </summary>
                 <div className='mt-2 overflow-x-auto'>
-                  <Table className='text-xs'>
-                    <TableHeader>
-                      <TableRow>
-                        {[
-                          'Reference / passenger',
-                          'Birth / gender',
-                          'Passport / expiry',
-                          'Contact',
-                          'Documents'
-                        ].map((label) => (
-                          <TableHead key={label}>{label}</TableHead>
-                        ))}
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {(booking.pax ?? []).map((pax) => (
-                        <TableRow key={pax.id}>
-                          <TableCell>
-                            {pax.first_name} {pax.last_name}
-                            <div className='text-muted-foreground'>{pax.reference}</div>
-                          </TableCell>
-                          <TableCell>
-                            {pax.date_of_birth}
-                            <div className='text-muted-foreground'>{pax.gender}</div>
-                          </TableCell>
-                          <TableCell>
-                            {pax.passport_number}
-                            <div className='text-muted-foreground'>{pax.passport_exp_date}</div>
-                          </TableCell>
-                          <TableCell>
-                            {pax.email}
-                            <div className='text-muted-foreground'>{pax.phone}</div>
-                          </TableCell>
-                          <TableCell>
-                            <div className='flex gap-2'>
-                              <AgencyDocument
-                                path={pax.passport_copy ?? undefined}
-                                label='Passport'
-                              />
-                              <AgencyDocument path={pax.visa_copy ?? undefined} label='Visa' />
-                            </div>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+                  <ApiDataTable
+                    data={booking.pax ?? []}
+                    columns={passengerColumns}
+                    caption='Group booking passengers'
+                  />
                 </div>
               </details>
             </section>

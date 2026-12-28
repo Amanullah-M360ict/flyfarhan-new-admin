@@ -52,7 +52,7 @@ export const otpSettingsResponseSchema = z.object({
 export type OtpSettings = z.infer<typeof otpSettingsResponseSchema>;
 
 const sessionTimestamp = z
-  .union([z.string(), z.number().finite()])
+  .union([z.string(), z.number()])
   .nullish()
   .transform((value) => value ?? '');
 

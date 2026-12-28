@@ -92,6 +92,7 @@ export interface LegDescription {
 }
 
 export type FareFilters = {
+  search?: string;
   page: number;
   limit: number;
   type: string;

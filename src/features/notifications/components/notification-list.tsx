@@ -1,22 +1,16 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
-import { Icons } from '@/components/icons';
-import { Button } from '@/components/ui/button';
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle
-} from '@/components/ui/empty';
-import { NotificationCard } from '@/components/ui/notification-card';
-import { Spinner } from '@/components/ui/spinner';
-import { LoadingButton } from '@/components/ui/loading-button';
-import type { Notification } from '../api/types';
-import type { useNotifications } from '../hooks/use-notifications';
-import { notificationRoute } from '../utils/routes';
+import {useEffect,useRef} from 'react';
+import {useRouter} from 'next/navigation';
+import {Icons} from '@/components/icons';
+import {Button} from '@/components/ui/button';
+import {Empty,EmptyDescription,EmptyHeader,EmptyMedia,EmptyTitle} from '@/components/ui/empty';
+import {NotificationCard} from '@/components/ui/notification-card';
+import {Spinner} from '@/components/ui/spinner';
+import {LoadingButton} from '@/components/ui/loading-button';
+import type {Notification} from '../api/types';
+import type {useNotifications} from '../hooks/use-notifications';
+import {notificationRoute} from '../utils/routes';
 
 interface NotificationListProps {
   items: Notification[];

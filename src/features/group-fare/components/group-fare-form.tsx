@@ -215,7 +215,9 @@ export function GroupFareForm({
         <Button
           size='sm'
           variant='outline'
-          render={<Link href='/dashboard/group-fare-list?status=true' />}
+          render={
+            <Link aria-label='View group fares' href='/dashboard/group-fare-list?status=true' />
+          }
         >
           View group fares
         </Button>
@@ -236,7 +238,7 @@ export function GroupFareForm({
         {created ? (
           <div
             role='status'
-            className='flex items-center justify-between rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-3 text-sm'
+            className='flex items-center justify-between rounded-lg border border-success/25 bg-success/10 p-3 text-sm'
           >
             <span>Group fare created successfully.</span>
             <Button

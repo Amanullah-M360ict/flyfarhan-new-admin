@@ -117,7 +117,7 @@ export function CreateManualBooking(body: unknown) {
   return post<{ id: number }>('/manual-booking', body);
 }
 export function GetPNRDetails(body: { agency_id: number; pnr: string; gds: string }) {
-  return post<any>('/pnr-details', body);
+  return post<import('./types').PnrImportData>('/pnr-details', body);
 }
 export function ReloadFareB2bFlightBooking(id: number) {
   return post<FareReloadResult>('/' + id + '/fare-reload');

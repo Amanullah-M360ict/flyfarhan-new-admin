@@ -31,7 +31,7 @@ export function ChatArea({
   const liveRegionRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!messagesContainerRef.current) return;
+    if (!messagesContainerRef.current || !conversation.messages.length) return;
     const container = messagesContainerRef.current;
     const behavior = shouldReduceMotion ? 'auto' : 'smooth';
 
@@ -40,7 +40,8 @@ export function ChatArea({
     };
 
     if (behavior === 'smooth') {
-      requestAnimationFrame(scrollToBottom);
+      const frame = requestAnimationFrame(scrollToBottom);
+      return () => cancelAnimationFrame(frame);
     } else {
       scrollToBottom();
     }

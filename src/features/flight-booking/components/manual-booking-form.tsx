@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import type { Control } from 'react-hook-form';
+import type { PnrImportData } from '../api/types';
 import { useForm, useFieldArray, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -139,7 +141,7 @@ interface Props {
 }
 
 interface PnrImportModalProps {
-  onImport: (data: any) => void;
+  onImport: (data: PnrImportData) => void;
   initialAgencies: IAgency[];
   flightAPIList: TFlightAPIList[];
 }
@@ -151,7 +153,7 @@ function PnrImportModal({ onImport, initialAgencies, flightAPIList }: PnrImportM
   const [gds, setGds] = useState('SABRE');
   const [importing, setImporting] = useState(false);
 
-  const handleImportSubmit = async (e: React.FormEvent) => {
+  const handleImportSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!agencyId) {
       toast.error('Please select an agency');
@@ -276,7 +278,7 @@ function PnrImportModal({ onImport, initialAgencies, flightAPIList }: PnrImportM
 }
 
 interface FlightLegSectionProps {
-  control: any;
+  control: Control<FormValues>;
   legIndex: number;
   removeLeg: (index: number) => void;
   totalLegs: number;
@@ -663,7 +665,7 @@ const numberValue = (value: unknown) => Number(value) || 0;
 const dateValue = (value: unknown) => String(value || '').split('T')[0];
 const timeValue = (value: unknown) => String(value || '').slice(0, 5);
 
-function normalizedFare(fare: Record<string, any> = {}) {
+function normalizedFare(fare: Record<string, unknown> = {}) {
   return {
     base_fare: numberValue(fare.base_fare),
     total_tax: numberValue(fare.total_tax),
@@ -736,7 +738,7 @@ function getInitialValues(prefill?: ManualBookingPrefill): FormValues {
     };
   }
 
-  const groupedFlights = new Map<string, any[]>();
+  const groupedFlights = new Map<string, FormValues['legs'][number]['segments']>();
   (prefill.flights || []).forEach((flight, index) => {
     const group = String(flight.leg_group ?? '0');
     const segments = groupedFlights.get(group) || [];
@@ -928,20 +930,20 @@ export default function ManualBookingForm({
     }
   }, [watchedFareV2, autoCalc, form]);
 
-  const handlePnrImport = (pnrData: any) => {
+  const handlePnrImport = (pnrData: PnrImportData) => {
     try {
       const flightDetails = pnrData.flight_details || {};
 
       // 1. Map flights legs & segments
-      const mappedLegs: any[] = [];
+      const mappedLegs: FormValues['legs'] = [];
       const flightsList = flightDetails.flights || [];
 
       let segCount = 1;
-      flightsList.forEach((flightGroup: any, legIdx: number) => {
+      flightsList.forEach((flightGroup, legIdx) => {
         const options = flightGroup.options || [];
-        const segments: any[] = [];
+        const segments: FormValues['legs'][number]['segments'] = [];
 
-        options.forEach((opt: any) => {
+        options.forEach((opt) => {
           const departure = opt.departure || {};
           const arrival = opt.arrival || {};
           const carrier = opt.carrier || {};
@@ -951,8 +953,7 @@ export default function ManualBookingForm({
           for (const avail of availability) {
             const segmentsList = avail.segments || [];
             const matchingSeg = segmentsList.find(
-              (s: any) =>
-                s.origin === departure.airport_code && s.destination === arrival.airport_code
+              (s) => s.origin === departure.airport_code && s.destination === arrival.airport_code
             );
             if (matchingSeg && matchingSeg.passenger?.[0]) {
               const pInfo = matchingSeg.passenger[0];
@@ -978,7 +979,9 @@ export default function ManualBookingForm({
             arrival_date: arrival.date || '',
             arrival_time: arrival.time ? arrival.time.substring(0, 5) : '',
             arrival_terminal: arrival.terminal || '0',
-            aircraft: carrier.carrier_aircraft_name + ' ' + carrier.carrier_aircraft_code || '',
+            aircraft: [carrier.carrier_aircraft_name, carrier.carrier_aircraft_code]
+              .filter(Boolean)
+              .join(' '),
             duration: Number(opt.elapsedTime) || 0,
             stoppage: 0,
             leg_group: String(legIdx),
@@ -1021,12 +1024,11 @@ export default function ManualBookingForm({
       const passengersList = pnrData.passenger_data || [];
       const pnrPassengersFares = flightDetails.passengers || [];
 
-      const mappedTravelers = passengersList.map((traveler: any, idx: number) => {
-        const typeFare =
-          pnrPassengersFares.find((p: any) => p.type === traveler.type)?.fareV2 || {};
+      const mappedTravelers: FormValues['travelers'] = passengersList.map((traveler, idx) => {
+        const typeFare = pnrPassengersFares.find((p) => p.type === traveler.type)?.fareV2 || {};
 
         return {
-          key: traveler.key || String(idx),
+          key: String(traveler.key || idx),
           type: traveler.type || 'ADT',
           reference: traveler.reference || 'Mr',
           first_name: traveler.first_name || '',
@@ -1100,7 +1102,7 @@ export default function ManualBookingForm({
         gds_pnr: pnrData.gds_pnr || '',
         airline_pnr: pnrData.airline_pnr || '',
         api_booking_id: pnrData?.api_booking_ref || '',
-        status: pnrData.status || '',
+        status: pnrData.status || 'booked',
         payment: pnrData.status === 'issued' ? 'full' : 'unpaid',
         journey_type: flightDetails.journey_type || '',
         refundable: flightDetails.refundable !== false,
@@ -1132,8 +1134,8 @@ export default function ManualBookingForm({
     setLoading(true);
     try {
       // 1. Flatten legs and segments into the flights array, computing leg_group, segment_key
-      const flights: any[] = [];
-      const leg_description: any[] = [];
+      const flights: ManualBookingPrefill['flights'] = [];
+      const leg_description: ManualBookingPrefill['leg_description'] = [];
       values.legs.forEach((leg, legIdx) => {
         const segments = leg.segments || [];
         if (segments.length === 0) return;
@@ -1214,7 +1216,7 @@ export default function ManualBookingForm({
       } else {
         toast.error(response.message || 'Failed to create manual booking.');
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error(error);
       toast.error('An error occurred during submission.');
     } finally {
