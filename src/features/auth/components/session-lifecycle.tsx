@@ -7,6 +7,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/sonner';
 import { Spinner } from '@/components/ui/spinner';
 import { toast } from 'sonner';
+import { subscribeSessionResume } from '@/lib/auth/session-visibility';
 import {
   getSessionEndRequest,
   readBrowserSession,
@@ -41,13 +42,12 @@ export function SessionLifecycle({ children }: { children: ReactNode }) {
       probedUnauthenticated.current = true;
       void verifyLocalSession();
     }
-    const onFocus = () => {
+    const unsubscribeResume = subscribeSessionResume(document, () => {
       void verifyLocalSession();
-    };
-    window.addEventListener('focus', onFocus);
+    });
     return () => {
       active = false;
-      window.removeEventListener('focus', onFocus);
+      unsubscribeResume();
     };
   }, [status, pathname, ending, update]);
 

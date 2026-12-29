@@ -20,6 +20,8 @@ export function LookupSelect({
   label,
   id,
   compactValue = false,
+  displayLabel,
+  invalid = false,
   onClear
 }: {
   kind: string;
@@ -28,6 +30,8 @@ export function LookupSelect({
   label: string;
   id?: string;
   compactValue?: boolean;
+  displayLabel?: string;
+  invalid?: boolean;
   onClear?: () => void;
 }) {
   const [open, setOpen] = useState(false),
@@ -80,6 +84,8 @@ export function LookupSelect({
             role='combobox'
             aria-expanded={open}
             aria-controls={open ? listId : undefined}
+            aria-invalid={invalid}
+            aria-describedby={invalid ? `${id}-error` : undefined}
             className='w-full min-w-0 justify-between font-normal'
           />
         }
@@ -90,12 +96,14 @@ export function LookupSelect({
               ? value
               : selected?.value === value
                 ? selected.label
-                : title(
-                    (query.data?.data ?? []).find((item) => valueOf(item) === value) ?? {
-                      id: 0,
-                      name: value
-                    }
-                  )
+                : displayLabel
+                  ? displayLabel
+                  : title(
+                      (query.data?.data ?? []).find((item) => valueOf(item) === value) ?? {
+                        id: 0,
+                        name: value
+                      }
+                    )
             : label}
         </span>
         <Icons.chevronsUpDown className='size-3 opacity-50' />

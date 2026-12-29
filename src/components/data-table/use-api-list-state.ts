@@ -1,5 +1,6 @@
 'use client';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
+import { replaceListSearch } from './list-navigation';
 import { readListPagination, updateListParams } from './list-state-utils';
 export type ApiListState<F extends Record<string, string>> = {
   filters: F;
@@ -15,6 +16,11 @@ export type ApiListState<F extends Record<string, string>> = {
   reset: () => void;
 };
 const defaultSizes = [20, 50, 100];
+const write = (patch: Record<string, string | number>, resetPage = true) => {
+  const query = updateListParams(window.location.search, patch, resetPage);
+  replaceListSearch(window, query);
+};
+
 export function useApiListState<F extends Record<string, string>>(
   defaults: F,
   {
@@ -22,16 +28,11 @@ export function useApiListState<F extends Record<string, string>>(
     defaultPageSize = 20
   }: { pageSizes?: readonly number[]; defaultPageSize?: number } = {}
 ): ApiListState<F> {
-  const router = useRouter(),
-    params = useSearchParams();
+  const params = useSearchParams();
   const pagination = readListPagination(params, pageSizes, defaultPageSize);
   const filters = Object.fromEntries(
     Object.entries(defaults).map(([key, value]) => [key, params.get(key) ?? value])
   ) as F;
-  const write = (patch: Record<string, string | number>, resetPage = true) => {
-    const query = updateListParams(params.toString(), patch, resetPage);
-    router.replace(query ? '?' + query : '?', { scroll: false });
-  };
   return {
     ...pagination,
     filters,
@@ -49,11 +50,11 @@ export function useApiListState<F extends Record<string, string>>(
       if (pageSizes.includes(size)) write({ limit: size });
     },
     reset: () => {
-      const next = new URLSearchParams(params);
+      const next = new URLSearchParams(window.location.search);
       for (const key of Object.keys(defaults)) next.delete(key);
       next.delete('page');
       next.delete('limit');
-      router.replace(next.size ? '?' + next : '?', { scroll: false });
+      replaceListSearch(window, next.toString());
     }
   };
 }

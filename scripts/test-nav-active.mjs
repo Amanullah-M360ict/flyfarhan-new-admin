@@ -1,0 +1,11 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { getActiveNavUrl } from '../src/components/layout/nav-active.ts';
+const base = '/dashboard/report/b2b/sales';
+const group = base + '?report=group-fare';
+const urls = [base, group];
+test('default sales page highlights B2B, independent of link order',()=>{for(const links of [urls,[...urls].reverse()])assert.equal(getActiveNavUrl(base,'',links),base);});
+test('explicit B2B and unrelated filters keep B2B highlighted',()=>assert.equal(getActiveNavUrl(base,'report=b2b&agency_id=5',urls),base));
+test('group fare query highlights Group Fare with extra filters',()=>assert.equal(getActiveNavUrl(base,'report=group-fare&page=2',urls),group));
+test('deepest matching route wins and path segments stay distinct',()=>{assert.equal(getActiveNavUrl('/dashboard/product/1','',['/dashboard','/dashboard/product']),'/dashboard/product');assert.equal(getActiveNavUrl('/dashboard/products','',['/dashboard/product']),undefined);});
+test('unique query link still represents its default route',()=>assert.equal(getActiveNavUrl('/dashboard/group-fare-list','',['/dashboard/group-fare-list?status=true']),'/dashboard/group-fare-list?status=true'));

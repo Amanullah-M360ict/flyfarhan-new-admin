@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {salesFilterDefaults,validSalesDateRange,buildSalesParams} from '../src/features/b2b-sales-report/api/list-params.ts';
+import {salesMoney,salesCount,salesDate} from '../src/features/b2b-sales-report/utils.ts';
+const filters={...salesFilterDefaults('2026-12-29'),agency_id:'12',api_name:' SABRE ',airline_code:' tk ',skip:30,limit:15};
+test('default report covers the current month to Bangladesh today',()=>assert.deepEqual(salesFilterDefaults('2026-12-29'),{start_date:'2026-12-01',end_date:'2026-12-29',agency_id:'',api_name:'',airline_code:''}));
+test('month defaults handle January and first-of-month dates',()=>{assert.equal(salesFilterDefaults('2027-01-01').start_date,'2027-01-01');assert.equal(salesFilterDefaults('2028-02-29').start_date,'2028-02-01');});
+test('all report filters preserve backend names and skip pagination',()=>assert.deepEqual(Object.fromEntries(buildSalesParams(filters)),{start_date:'2026-12-01',end_date:'2026-12-29',agency_id:'12',api_name:'SABRE',carrier_code:'TK',skip:'30',limit:'15'}));
+test('browser-only page and airline_code do not leak to the backend',()=>{const p=buildSalesParams(filters);assert.equal(p.has('page'),false);assert.equal(p.has('airline_code'),false);});
+test('Excel export includes exactly the selected report scope without pagination',()=>assert.deepEqual(Object.fromEntries(buildSalesParams(filters,true)),{start_date:'2026-12-01',end_date:'2026-12-29',agency_id:'12',api_name:'SABRE',carrier_code:'TK'}));
+test('cleared agency/provider/airline filters are absent from API requests',()=>{const p=buildSalesParams({...salesFilterDefaults('2026-12-29'),skip:0,limit:15});for(const key of ['agency_id','api_name','carrier_code'])assert.equal(p.has(key),false);});
+test('invalid agency identifiers are omitted',()=>{for(const agency_id of ['0','-1','bad','1.5'])assert.equal(buildSalesParams({...filters,agency_id}).has('agency_id'),false);});
+test('valid and same-day report ranges are accepted',()=>{assert.equal(validSalesDateRange('2026-12-01','2026-12-29'),true);assert.equal(validSalesDateRange('2026-12-29','2026-12-29'),true);});
+test('missing, impossible or reversed report dates are rejected',()=>{for(const range of [['','2026-12-29'],['bad','2026-12-29'],['2026-02-30','2026-12-29'],['2026-12-29','2026-12-01']])assert.equal(validSalesDateRange(...range),false);});
+test('money formatting retains signed profit and exact display decimals',()=>{assert.equal(salesMoney(1234.5),'BDT 1,234.50');assert.equal(salesMoney(-15,true),'BDT -15.00');assert.equal(salesMoney(15,true),'BDT +15.00');assert.equal(salesMoney(0,true),'BDT 0.00');});
+test('missing totals are not shown as invented zeroes',()=>{for(const value of [null,undefined,'','bad']){assert.equal(salesMoney(value),'-');assert.equal(salesCount(value),'-');}});
+test('booking counts support API numeric strings and valid zero',()=>{assert.equal(salesCount('1200'),'1,200');assert.equal(salesCount(0),'0');});
+test('missing or malformed issue dates never show Invalid Date',()=>{for(const value of [null,undefined,'','bad'])assert.equal(salesDate(value),'-');assert.match(salesDate('2026-12-28T20:00:00Z'),/29 Dec 26/);});
+
+test('group fare filters use travel dates and vendor, with no B2B-only carrier',()=>assert.deepEqual(Object.fromEntries(buildSalesParams(filters,false,'group-fare')),{travel_date_from:'2026-12-01',travel_date_to:'2026-12-29',agency_id:'12',vendor:'SABRE',skip:'30',limit:'15'}));
+test('B2B and group fare filter contracts stay independent for the same selection',()=>{const b=buildSalesParams(filters),g=buildSalesParams(filters,false,'group-fare');assert.equal(g.has('start_date'),false);assert.equal(g.has('api_name'),false);assert.equal(g.has('carrier_code'),false);assert.equal(b.has('travel_date_from'),false);assert.equal(b.has('vendor'),false);});
+test('group fare clearing optional filters preserves date range and backend pagination',()=>assert.deepEqual(Object.fromEntries(buildSalesParams({...salesFilterDefaults('2026-12-29'),skip:0,limit:15},false,'group-fare')),{travel_date_from:'2026-12-01',travel_date_to:'2026-12-29',skip:'0',limit:'15'}));

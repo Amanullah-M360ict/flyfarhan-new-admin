@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {onlineDepositPage,onlineDepositAmount,onlineDepositDate} from '../src/features/online-pay/utils.ts';
+const records=Array.from({length:32},(_,index)=>({id:index+1}));
+test('first page returns the original dataset total',()=>{const result=onlineDepositPage(records,1,15);assert.equal(result.total,32);assert.equal(result.data.length,15);assert.equal(result.data[0].id,1);});
+test('later pages select correct cached records',()=>{assert.equal(onlineDepositPage(records,2,15).data[0].id,16);assert.deepEqual(onlineDepositPage(records,3,15).data.map(row=>row.id),[31,32]);});
+test('empty datasets keep an empty first page',()=>assert.deepEqual(onlineDepositPage([],20,15),{data:[],total:0,page:1}));
+test('outdated URL pages clamp after records decrease',()=>assert.equal(onlineDepositPage(records,99,15).page,3));
+test('invalid and fractional pagination is normalized',()=>{for(const value of [0,-1,Infinity,NaN])assert.equal(onlineDepositPage(records,value,15).page,1);assert.equal(onlineDepositPage(records,2.9,15).page,2);assert.equal(onlineDepositPage(records,1,0).data.length,15);});
+test('pagination leaves the shared query dataset untouched',()=>{const frozen=Object.freeze([...records]);onlineDepositPage(frozen,2,15);assert.equal(frozen.length,32);assert.equal(frozen[0].id,1);});
+test('amount preserves currency and valid zero without displaying NaN',()=>{assert.equal(onlineDepositAmount('1000.50','BDT'),'1,000.5 BDT');assert.equal(onlineDepositAmount('0','USD'),'0 USD');for(const value of [null,undefined,'','bad'])assert.equal(onlineDepositAmount(value,'BDT'),'-');});
+test('missing and invalid transaction dates display a readable placeholder',()=>{for(const value of [null,undefined,'','bad'])assert.equal(onlineDepositDate(value),'-');});
+test('transaction date/time uses Bangladesh time',()=>assert.match(onlineDepositDate('2026-12-29T00:00:00Z'),/06:00/));

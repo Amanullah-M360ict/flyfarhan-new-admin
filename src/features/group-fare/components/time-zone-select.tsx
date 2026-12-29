@@ -15,11 +15,15 @@ import timezones from '../data/country-timezones.json';
 export function TimeZoneSelect({
   value,
   onChange,
-  label
+  label,
+  id,
+  invalid = false
 }: {
   value: string;
   onChange: (value: string) => void;
   label: string;
+  id?: string;
+  invalid?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -36,9 +40,12 @@ export function TimeZoneSelect({
       <PopoverTrigger
         render={
           <Button
+            id={id}
             type='button'
             variant='outline'
             aria-label={label}
+            aria-invalid={invalid}
+            aria-describedby={invalid ? `${id}-error` : undefined}
             className='w-full justify-between font-normal'
           />
         }

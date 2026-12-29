@@ -147,6 +147,16 @@ export function DataTableDateFilter({
   const date = value ? parseISO(value) : undefined,
     from = min ? parseISO(min) : undefined,
     before = max ? parseISO(max) : undefined;
+  const [year] = useState(() => new Date().getFullYear());
+  const selectedDate = date && isValid(date) ? date : undefined;
+  const startMonth =
+    from && isValid(from)
+      ? from
+      : new Date(Math.min(year - 100, selectedDate?.getFullYear() ?? year), 0);
+  const endMonth =
+    before && isValid(before)
+      ? before
+      : new Date(Math.max(year + 20, selectedDate?.getFullYear() ?? year), 11);
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
@@ -167,7 +177,11 @@ export function DataTableDateFilter({
       <PopoverContent align='start' className='w-auto p-0'>
         <Calendar
           mode='single'
-          selected={date && isValid(date) ? date : undefined}
+          captionLayout='dropdown'
+          startMonth={startMonth}
+          endMonth={endMonth}
+          defaultMonth={selectedDate}
+          selected={selectedDate}
           disabled={(day) =>
             !!((from && isValid(from) && day < from) || (before && isValid(before) && day > before))
           }

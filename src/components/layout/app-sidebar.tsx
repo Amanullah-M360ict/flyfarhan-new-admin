@@ -34,9 +34,10 @@ import { useFilteredNavGroups } from '@/hooks/use-nav';
 import { cn } from '@/lib/utils';
 import type { NavGroup, NavItem } from '@/types';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Icons } from '../icons';
 import { OrgSwitcher } from '../org-switcher';
+import { getActiveNavUrl } from './nav-active';
 
 // Nav styling lives here so ui/sidebar.tsx stays identical to upstream.
 // Active = soft pill + medium weight + primary-coloured icon. Hover is the same pill at 30%,
@@ -55,7 +56,14 @@ const railPadding = 'group-data-[collapsible=icon]:px-1';
 export default function AppSidebar() {
   const pathname = usePathname();
   const filteredGroups = useFilteredNavGroups(navGroups);
-  const activeUrl = getActiveUrl(pathname, filteredGroups);
+  const search = useSearchParams();
+  const activeUrl = getActiveNavUrl(
+    pathname,
+    search.toString(),
+    filteredGroups.flatMap((group) =>
+      group.items.flatMap((item) => [item.url, ...(item.items ?? []).map((child) => child.url)])
+    )
+  );
 
   return (
     <Sidebar collapsible='icon' variant='inset'>
@@ -133,25 +141,6 @@ function CollapsibleNavGroup({ group, activeUrl }: { group: NavGroup; activeUrl?
         </SidebarMenu>
       </CollapsibleContent>
     </Collapsible>
-  );
-}
-
-// Nav URLs may carry query state (e.g. /dashboard/group-fare-list?status=true), but
-// usePathname() never includes it, so match against the path portion of the URL only.
-function matchesPath(pathname: string, url: string) {
-  const path = url.split(/[?#]/)[0];
-  return pathname === path || (path !== '/' && path !== '#' && pathname.startsWith(`${path}/`));
-}
-
-// The current page's nav link: the longest URL that matches, so /dashboard/workspaces/team
-// highlights Teams only, not Workspaces too, while /dashboard/product/1 still highlights Product.
-function getActiveUrl(pathname: string, groups: NavGroup[]) {
-  const urls = groups.flatMap((group) =>
-    group.items.flatMap((item) => [item.url, ...(item.items ?? []).map((child) => child.url)])
-  );
-  return urls.reduce<string | undefined>(
-    (best, url) => (matchesPath(pathname, url) && url.length > (best?.length ?? 0) ? url : best),
-    undefined
   );
 }
 

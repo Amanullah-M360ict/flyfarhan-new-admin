@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {supportParams,supportId} from '../src/features/booking-support/api/list-params.ts';
+import {supportReplyPayload} from '../src/features/booking-support/api/reply-payload.ts';
+import {attachmentUrl,attachmentName,isClosed,supportDate,ticketFields} from '../src/features/booking-support/utils.ts';
+test('support search uses old filter key and skip/limit without page',()=>assert.deepEqual(Object.fromEntries(supportParams({filter:' ABC123 ',skip:40,limit:20})),{skip:'40',limit:'20',filter:'ABC123'}));
+test('clearing search and invalid pagination preserve a safe list request',()=>assert.deepEqual(Object.fromEntries(supportParams({filter:'  ',skip:-1,limit:NaN})),{skip:'0',limit:'20'}));
+test('support deep links accept only positive safe integer identifiers',()=>{assert.equal(supportId('36'),36);for(const value of [null,'','0','-1','1.5','36/close','9007199254740993'])assert.equal(supportId(value),null);});
+test('text replies use exactly the legacy multipart message field',()=>{const p=supportReplyPayload(' Please check ',null);assert.equal(p.get('message'),'Please check');assert.equal(p.has('file'),false);});
+test('attachment-only reply uses singular file field and preserves bytes',async()=>{const file=new File(['ticket'],'ticket.pdf',{type:'application/pdf'}),p=supportReplyPayload('',file);assert.equal(p.get('message'),'');assert.equal(p.get('file').name,'ticket.pdf');assert.equal(await p.get('file').text(),'ticket');assert.equal(p.has('files'),false);});
+test('empty replies and empty-file-only replies are rejected',()=>{assert.throws(()=>supportReplyPayload('  ',null));assert.throws(()=>supportReplyPayload('',new File([],'empty.pdf')));});
+test('attachments resolve storage paths and reject non-web schemes',()=>{assert.match(attachmentUrl('supports/ticket.pdf'),/farhan-ota-storage\/supports\/ticket.pdf$/);assert.equal(attachmentUrl('https://example.com/ticket.pdf'),'https://example.com/ticket.pdf');for(const value of ['', 'javascript:alert(1)','data:text/html,hello','//example.com/file'])assert.equal(attachmentUrl(value),null);});
+test('malformed escaped filenames do not crash the thread',()=>{assert.equal(attachmentName('https://example.com/passport%20copy.pdf'),'passport copy.pdf');assert.equal(attachmentName('https://example.com/invalid%name.pdf'),'invalid%name.pdf');});
+test('closed status and Dhaka timestamps normalize correctly',()=>{assert.equal(isClosed(' Closed '),true);assert.equal(isClosed('pending'),false);assert.match(supportDate('2026-12-28T20:30:00Z'),/29 Dec 26, 02:30/);assert.equal(supportDate('bad'),'-');});
+test('ticket context only displays scalar fields, preserving zero and false',()=>assert.deepEqual(ticketFields({name:'A',amount:0,refundable:false,hidden:null,nested:{a:1}}),[['name','A'],['amount',0],['refundable',false]]));

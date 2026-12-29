@@ -13,12 +13,14 @@ function Lookup({
   value,
   onChange,
   kind,
-  initial = []
+  initial = [],
+  clearLabel
 }: {
   value: string;
   onChange: (value: string) => void;
   kind: 'airports' | 'airlines' | 'agencies' | 'countries';
   initial?: Option[];
+  clearLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -88,6 +90,21 @@ function Lookup({
           }}
         />
         <div className='max-h-56 overflow-y-auto space-y-1'>
+          {clearLabel && (
+            <Button
+              type='button'
+              size='sm'
+              variant='ghost'
+              className='w-full justify-start'
+              onClick={() => {
+                setSelected(undefined);
+                onChange('');
+                setOpen(false);
+              }}
+            >
+              {clearLabel}
+            </Button>
+          )}
           {query.isFetching && kind !== 'countries' ? (
             <p className='p-2 text-xs'>Loading…</p>
           ) : query.isError ? (
@@ -176,15 +193,18 @@ export function SelectCountry({
 export function PaginatedAgencySelect({
   value,
   onChange,
-  initialAgencies = []
+  initialAgencies = [],
+  clearLabel
 }: {
   value: string;
   onChange: (value: string) => void;
   initialAgencies?: IAgency[];
+  clearLabel?: string;
 }) {
   return (
     <Lookup
       kind='agencies'
+      clearLabel={clearLabel}
       value={value}
       onChange={onChange}
       initial={initialAgencies.map((a) => ({ value: String(a.id), label: a.agency_name }))}
